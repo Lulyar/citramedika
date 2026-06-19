@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Klinik Berkah Sehat — Sistem Manajemen Klinik Premium</title>
+  <title>Klinik Citra Medika — Sistem Manajemen Klinik Premium</title>
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -471,70 +471,7 @@
       border-color: var(--text-light);
     }
 
-    /* ── SYNC STATUS BAR ── */
-    .sync-banner {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 32px;
-      box-shadow: var(--shadow-sm);
-      animation: floatBanner 6s ease-in-out infinite;
-    }
 
-    @keyframes floatBanner {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
-    }
-
-    .sync-status-indicator {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .sync-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: var(--radius-pill);
-      background-color: var(--text-light);
-      position: relative;
-    }
-
-    .sync-dot.online {
-      background-color: var(--success);
-      box-shadow: 0 0 8px var(--success);
-    }
-
-    .sync-dot.offline {
-      background-color: var(--error);
-      box-shadow: 0 0 8px var(--error);
-    }
-
-    .sync-dot.loading {
-      background-color: var(--warning);
-      animation: pulseSync 1s infinite alternate;
-    }
-
-    @keyframes pulseSync {
-      0% { opacity: 0.3; transform: scale(0.9); }
-      100% { opacity: 1; transform: scale(1.1); box-shadow: 0 0 10px var(--warning); }
-    }
-
-    .sync-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .sync-time {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-left: 6px;
-    }
 
     /* ── PREMIUM STATS CARD GRID ── */
     .stats-container {
@@ -931,13 +868,16 @@
       main {
         max-width: 100%;
       }
+      .chart-container-split {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 768px) {
-      /* Header adjustments */
+      /* ── HEADER MOBILE ── */
       header {
-        padding: 0 16px;
-        height: 60px;
+        padding: 0 12px;
+        height: 56px;
       }
       .brand-name {
         font-size: 14px;
@@ -946,35 +886,54 @@
         width: 32px;
         height: 32px;
         font-size: 18px;
+        border-radius: 8px;
+      }
+      .brand {
+        gap: 8px;
       }
       .avatar-info {
-        display: none; /* Hide details on mobile, only show initials badge */
+        display: none;
+      }
+      .avatar-wrapper {
+        padding-left: 10px;
+      }
+      .avatar-img {
+        width: 34px;
+        height: 34px;
+        font-size: 12px;
       }
       .header-controls {
-        gap: 10px;
+        gap: 8px;
       }
-      .theme-toggle-btn, .notification-btn {
-        width: 32px;
-        height: 32px;
-        font-size: 16px;
+      .theme-toggle-btn, .action-icon-btn {
+        width: 34px;
+        height: 34px;
+      }
+      .theme-toggle-btn iconify-icon, .action-icon-btn iconify-icon {
+        font-size: 17px;
       }
 
-      /* Horizontal sub-navigation on mobile */
+      /* ── HORIZONTAL NAV MOBILE ── */
       aside {
         display: flex !important;
-        height: 52px;
-        padding: 0 12px;
+        height: auto;
+        min-height: 48px;
+        padding: 6px 10px;
         gap: 4px;
-        top: 60px;
+        top: 56px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
       }
       .sidebar-item {
-        padding: 6px 10px;
+        padding: 7px 12px;
         font-size: 11px;
-        gap: 6px;
+        gap: 5px;
         border-radius: var(--radius-sm);
+        flex-shrink: 0;
       }
       .sidebar-item iconify-icon {
-        font-size: 15px;
+        font-size: 14px;
       }
       .sidebar-badge {
         font-size: 8px;
@@ -982,85 +941,411 @@
         margin-left: 2px;
       }
 
-      /* Main container layout */
+      /* ── MAIN CONTENT MOBILE ── */
       main {
-        padding: 16px;
+        padding: 14px;
       }
 
-      /* Statistics Cards Grid */
-      .stats-container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-        margin-bottom: 20px;
-      }
-      .stat-card {
-        padding: 16px;
-      }
-      .stat-number {
-        font-size: 20px;
-      }
-      .stat-title {
-        font-size: 11px;
-      }
-
-      /* Forms and Modals */
-      .form-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-      .modal-box {
-        width: calc(100% - 24px) !important;
-        padding: 20px;
-        margin: 12px auto;
-      }
-      .med-card-body {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-      .med-card-avatar {
-        margin: 0 auto;
-      }
-      .med-info-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      /* Page headers and toolbars */
+      /* ── PAGE HEADER MOBILE ── */
       .page-header {
         flex-direction: column;
         align-items: stretch;
         gap: 12px;
+        margin-bottom: 20px;
+      }
+      .page-headline h1 {
+        font-size: 22px !important;
+      }
+      .page-headline p {
+        font-size: 12px;
       }
       .page-header .btn {
         width: 100%;
         justify-content: center;
       }
-      .table-toolbar {
+
+      /* ── STAT CARDS MOBILE ── */
+      .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .stat-card {
+        padding: 14px;
+        border-radius: var(--radius-md);
+      }
+      .stat-card-val {
+        font-size: 24px;
+      }
+      .stat-card-label, .stat-label {
+        font-size: 11px;
+      }
+      .stat-card-icon {
+        width: 38px;
+        height: 38px;
+      }
+      .stat-card-icon iconify-icon {
+        font-size: 18px;
+      }
+
+      /* ── DASHBOARD BOTTOM GRID MOBILE ── */
+      .grid-dashboard-bottom,
+      [style*="grid-template-columns: 2fr 1fr"] {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+      }
+
+      /* ── LUXURY CARDS MOBILE ── */
+      .luxury-card {
+        margin-bottom: 16px;
+        border-radius: var(--radius-md);
+      }
+
+      /* ── TABLES MOBILE — Horizontal scroll ── */
+      .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 0 -14px;
+        padding: 0 14px;
+      }
+      table {
+        min-width: 600px;
+        font-size: 13px;
+      }
+      thead th {
+        padding: 10px 12px;
+        font-size: 10px;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+      }
+      tbody td {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+      .patient-row-info {
+        gap: 8px;
+      }
+      .patient-circle-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
+      }
+      .patient-text-name {
+        font-size: 13px;
+      }
+      .patient-text-id {
+        font-size: 10px;
+      }
+
+      /* ── CARD TOOLBAR MOBILE ── */
+      .card-toolbar {
+        padding: 12px 14px;
         flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
+        gap: 10px;
       }
       .toolbar-left, .toolbar-right {
         flex-direction: column;
         align-items: stretch;
         gap: 8px;
         width: 100%;
+        min-width: 0;
       }
-      .search-control, .select-control, .toolbar-right .btn {
+      .search-input-wrapper {
+        max-width: 100%;
+      }
+      .search-control, .select-control {
         width: 100% !important;
+        max-width: 100% !important;
       }
-      .tab-navigation-wrapper {
+      .toolbar-right .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .pill-tabs {
+        width: 100%;
         overflow-x: auto;
-        white-space: nowrap;
-        padding-bottom: 4px;
+      }
+
+      /* ── FORMS & MODALS MOBILE ── */
+      .form-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+      }
+      .form-grid [style*="grid-column: span 2"],
+      .form-grid [style*="grid-column: 1 / -1"] {
+        grid-column: 1 !important;
+      }
+      .modal-overlay {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-box {
+        width: 100% !important;
+        max-width: 100vw !important;
+        max-height: 92vh;
+        padding: 20px 16px;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        margin: 0;
+      }
+      .modal-header {
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+      }
+      .modal-title {
+        font-size: 18px;
+      }
+      .modal-footer {
+        margin-top: 16px;
+        padding-top: 14px;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .modal-footer .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .form-input, .form-select, .form-textarea {
+        padding: 12px 14px;
+        font-size: 15px; /* prevents iOS zoom on focus */
+      }
+
+      /* ── MEDICAL CARD MODAL MOBILE ── */
+      .med-card-body {
+        grid-template-columns: 1fr !important;
+        text-align: center;
+        flex-direction: column !important;
+        align-items: center !important;
+      }
+      .med-card-avatar {
+        margin: 0 auto;
+        width: 64px !important;
+        height: 64px !important;
+        font-size: 22px !important;
+      }
+      .med-card-details {
+        text-align: center;
+      }
+      .med-info-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      /* ── LOGIN PAGE MOBILE ── */
+      .login-container {
+        padding: 16px;
+      }
+      .login-card {
+        padding: 24px 20px;
+        border-radius: var(--radius-md);
+      }
+      .login-logo-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 26px;
+        border-radius: 14px;
+      }
+      .login-logo-text {
+        font-size: 22px;
+      }
+      .login-logo {
+        margin-bottom: 24px;
+      }
+      .login-input {
+        padding: 12px 16px 12px 42px;
+        font-size: 15px;
+      }
+      .login-btn {
+        padding: 14px;
+        font-size: 15px;
+      }
+      .demo-credentials-card {
+        padding: 14px;
+      }
+      [style*="grid-template-columns: 1fr 1fr"] {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      /* ── PASIEN PORTAL MOBILE ── */
+      #pasien-portalView .page-header {
+        padding-bottom: 14px !important;
+        margin-bottom: 20px !important;
+      }
+      #pasien-portalView .page-headline h1 {
+        font-size: 20px !important;
+      }
+      [style*="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))"] {
+        grid-template-columns: 1fr 1fr !important;
+      }
+
+      /* ── BUTTONS MOBILE ── */
+      .btn {
+        padding: 10px 16px;
+        font-size: 13px;
+      }
+      .action-badge-btn {
+        padding: 8px 14px;
+        font-size: 12px;
+      }
+
+      /* ── STATUS CHIP MOBILE ── */
+      .status-chip {
+        padding: 4px 8px;
+        font-size: 10px;
+      }
+
+      /* ── PAGINATION MOBILE ── */
+      .pagination-bar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 14px;
+        text-align: center;
+      }
+
+      /* ── TIMELINE & ACTIVITY MOBILE ── */
+      .timeline-item {
+        gap: 10px;
+        padding-bottom: 12px;
+      }
+      .timeline-time-badge {
+        min-width: 50px;
+        font-size: 11px;
+        padding: 3px 6px;
+      }
+      .activity-item {
+        gap: 10px;
+      }
+      .activity-circle {
+        width: 28px;
+        height: 28px;
+      }
+      .activity-circle iconify-icon {
+        font-size: 14px;
+      }
+      .activity-text {
+        font-size: 12px;
+      }
+
+      /* ── THERAPIST CARDS MOBILE ── */
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .therapist-card {
+        padding: 20px;
+      }
+
+      /* ── TOAST MOBILE ── */
+      .toast {
+        left: 12px;
+        right: 12px;
+        bottom: 16px;
+        font-size: 12px;
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+      }
+
+      /* ── INLINE STYLE OVERRIDES FOR MOBILE ── */
+      [style*="display: grid"][style*="gap: 24px"] {
+        gap: 14px !important;
+      }
+      [style*="padding: 24px"] {
+        padding: 16px !important;
+      }
+      [style*="padding: 20px 24px"] {
+        padding: 12px 14px !important;
+      }
+      [style*="font-size: 16px"][style*="font-weight: 800"] {
+        font-size: 14px !important;
       }
     }
 
     @media (max-width: 480px) {
+      /* ── EXTRA SMALL SCREENS ── */
       .stats-container {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .stat-card {
+        padding: 12px;
+      }
+      .stat-card-val {
+        font-size: 22px;
+      }
+      .stat-card-icon {
+        width: 34px;
+        height: 34px;
+      }
+
+      /* Page titles */
+      .page-headline h1 {
+        font-size: 20px !important;
+      }
+
+      /* Force single col on very small */
+      [style*="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))"] {
+        grid-template-columns: 1fr !important;
+      }
+
+      /* Login adjustments */
+      .login-card {
+        padding: 20px 16px;
+      }
+      .login-logo-text {
+        font-size: 20px;
+      }
+      .demo-credentials-card {
+        font-size: 12px;
+      }
+
+      /* Quick login buttons */
+      [style*="grid-template-columns: 1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+      }
+      .quick-login-btn {
+        padding: 10px;
+      }
+
+      /* Table minimum width reduced for small screens */
+      table {
+        min-width: 520px;
+      }
+
+      /* Modal almost full screen */
+      .modal-box {
+        max-height: 95vh;
+        padding: 16px 12px;
       }
     }
+
+    @media (max-width: 360px) {
+      /* ── TINY SCREENS ── */
+      header {
+        padding: 0 8px;
+        height: 50px;
+      }
+      .brand-name {
+        font-size: 13px;
+      }
+      .brand-icon-wrapper {
+        width: 28px;
+        height: 28px;
+        font-size: 16px;
+      }
+      aside {
+        top: 50px;
+        padding: 4px 8px;
+      }
+      main {
+        padding: 10px;
+      }
+      .page-headline h1 {
+        font-size: 18px !important;
+      }
+      .stat-card-val {
+        font-size: 20px;
+      }
+    }
+
 
     .inner-card {
       background: var(--bg-card);
@@ -1693,40 +1978,394 @@
     .toast-icon {
       font-size: 16px;
     }
+
+    /* ── ROLE VISIBILITY RULES ── */
+    body[data-role="admin"] .role-only-terapis,
+    body[data-role="admin"] .role-only-pasien {
+      display: none !important;
+    }
+
+    body[data-role="terapis"] .role-only-admin,
+    body[data-role="terapis"] .role-only-pasien {
+      display: none !important;
+    }
+
+    body[data-role="pasien"] .role-only-admin,
+    body[data-role="pasien"] .role-only-terapis {
+      display: none !important;
+    }
+
+    /* ── LOGIN PAGE STYLES ── */
+    body.not-logged-in header,
+    body.not-logged-in .system-container,
+    body.not-logged-in .modal-overlay,
+    body.not-logged-in .toast {
+      display: none !important;
+    }
+
+    body:not(.not-logged-in) #loginPage {
+      display: none !important;
+    }
+
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 10% 20%, var(--primary-pale) 0%, var(--bg-main) 90%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-container::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+      top: -100px;
+      left: -100px;
+      border-radius: var(--radius-pill);
+      pointer-events: none;
+    }
+
+    .login-container::after {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
+      bottom: -100px;
+      right: -100px;
+      border-radius: var(--radius-pill);
+      pointer-events: none;
+    }
+
+    .login-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      z-index: 10;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      animation: pageTransition var(--transition-normal) forwards;
+    }
+
+    .login-theme-toggle {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+    }
+
+    .login-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .login-logo-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 32px;
+      box-shadow: 0 8px 24px var(--primary-glow);
+    }
+
+    .login-logo-text {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .login-logo-text span {
+      color: var(--primary);
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .login-input-group {
+      position: relative;
+    }
+
+    .login-input-group iconify-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      color: var(--text-light);
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 12px 16px 12px 46px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: all var(--transition-fast);
+    }
+
+    .login-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+      background: var(--bg-card);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px var(--primary-glow);
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--primary-glow);
+      filter: brightness(1.05);
+    }
+
+    .login-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Info Credentials Card for Lecturer */
+    .demo-credentials-card {
+      margin-top: 24px;
+      background: var(--primary-pale);
+      border: 1.5px dashed var(--primary-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text-main);
+      position: relative;
+    }
+
+    .demo-credentials-header {
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .demo-credentials-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .demo-credentials-row:last-of-type {
+      margin-bottom: 12px;
+    }
+
+    .demo-key {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .demo-val {
+      font-family: monospace;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-card);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+    }
+
+    .quick-login-btn {
+      width: 100%;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .quick-login-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .login-error-msg {
+      color: var(--error);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+      margin-bottom: 12px;
+      animation: shake 0.3s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
   </style>
 </head>
-<body>
+<body class="not-logged-in">
+
+  <!-- LOGIN PAGE -->
+  <div id="loginPage" class="login-container">
+    <div class="login-card">
+      <!-- Theme Toggle in Login Page -->
+      <button class="theme-toggle-btn login-theme-toggle" onclick="toggleTheme()" title="Ubah Mode Layar">
+        <iconify-icon class="moon-icon" icon="lucide:moon"></iconify-icon>
+        <iconify-icon class="sun-icon" icon="lucide:sun"></iconify-icon>
+      </button>
+
+      <div class="login-logo">
+        <div class="login-logo-icon" style="background: linear-gradient(135deg, var(--primary), var(--accent));">
+          <iconify-icon icon="lucide:heart-pulse"></iconify-icon>
+        </div>
+        <div class="login-logo-text">Klinik Citra<span>Medika</span></div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: -6px;">Sistem Manajemen Klinik Premium</p>
+      </div>
+
+      <!-- Login Tabs -->
+      <div class="login-tabs" style="display: flex; gap: 8px; margin-bottom: 24px; background: var(--bg-main); padding: 4px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+        <button class="login-tab-btn active" onclick="switchLoginTab('staf')" style="flex: 1; padding: 10px; border-radius: var(--radius-sm); border: none; background: transparent; font-size: 13px; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: all var(--transition-fast);">
+          🔓 Staf Login
+        </button>
+        <button class="login-tab-btn" onclick="switchLoginTab('pasien')" style="flex: 1; padding: 10px; border-radius: var(--radius-sm); border: none; background: transparent; font-size: 13px; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: all var(--transition-fast);">
+          🔍 Cek Pasien
+        </button>
+      </div>
+
+      <div class="login-form">
+        <div class="login-error-msg" id="loginError">Username atau password salah!</div>
+
+        <!-- Form 1: Staf Login -->
+        <div id="stafLoginForm" style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="login-input-group">
+            <iconify-icon icon="lucide:user"></iconify-icon>
+            <input type="text" class="login-input" id="loginUsername" placeholder="Username" autocomplete="username" onkeydown="if(event.key === 'Enter') handleLogin()">
+          </div>
+
+          <div class="login-input-group">
+            <iconify-icon icon="lucide:lock"></iconify-icon>
+            <input type="password" class="login-input" id="loginPassword" placeholder="Kata Sandi" autocomplete="current-password" onkeydown="if(event.key === 'Enter') handleLogin()">
+          </div>
+
+          <button class="login-btn" onclick="handleLogin()">
+            <span>Masuk Sistem</span>
+            <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+          </button>
+        </div>
+
+        <!-- Form 2: Pasien Search (ID Only, No Login) -->
+        <div id="pasienSearchForm" style="display: none; flex-direction: column; gap: 20px;">
+          <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin-top: -10px;">
+            Masukkan ID Pasien Anda untuk melihat riwayat rekam medis dan jadwal terapi tanpa perlu login.
+          </p>
+          <div class="login-input-group">
+            <iconify-icon icon="lucide:search"></iconify-icon>
+            <input type="text" class="login-input" id="searchPatientId" placeholder="Contoh: PT-2501" onkeydown="if(event.key === 'Enter') handlePatientSearch()">
+          </div>
+
+          <button class="login-btn" onclick="handlePatientSearch()" style="background: linear-gradient(135deg, var(--accent), #d97706); box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);">
+            <span>Cek Status Pasien</span>
+            <iconify-icon icon="lucide:search"></iconify-icon>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Demo Credentials for Lecturer / Penilai -->
+      <div class="demo-credentials-card">
+        <div class="demo-credentials-header">
+          <iconify-icon icon="lucide:info"></iconify-icon>
+          <span>Informasi Akun Penilaian (Dosen)</span>
+        </div>
+        <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.4;">
+          Pilih salah satu tombol di bawah ini untuk masuk secara cepat:
+        </p>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+          <button class="quick-login-btn" onclick="quickLogin('admin')">
+            <iconify-icon icon="lucide:shield"></iconify-icon>
+            <span>Admin</span>
+          </button>
+          <button class="quick-login-btn" onclick="quickLogin('terapis')">
+            <iconify-icon icon="lucide:activity"></iconify-icon>
+            <span>Terapis</span>
+          </button>
+        </div>
+        
+        <button class="quick-login-btn" onclick="quickLogin('pasien')" style="width: 100%; border-color: var(--accent); color: var(--accent);">
+          <iconify-icon icon="lucide:user-search"></iconify-icon>
+          <span>Cek Pasien (PT-2501)</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- HEADER -->
   <header>
-    <a href="#" class="brand" onclick="showPageView('dashboard')">
+    <a href="#" class="brand" onclick="goToDefaultRolePage(sessionStorage.getItem('role'))">
       <div class="brand-icon-wrapper" style="background: linear-gradient(135deg, var(--primary), var(--accent));">
         <iconify-icon icon="lucide:heart-pulse"></iconify-icon>
       </div>
-      <span class="brand-name">Berkah<span>Sehat</span></span>
+      <span class="brand-name">Klinik Citra<span>Medika</span></span>
     </a>
     
     <div class="header-controls">
       <!-- Dark/Light Theme Toggle -->
       <button class="theme-toggle-btn" onclick="toggleTheme()" title="Ubah Mode Layar" id="themeBtn">
-        <!-- Moon Icon -->
         <iconify-icon class="moon-icon" icon="lucide:moon"></iconify-icon>
-        <!-- Sun Icon -->
         <iconify-icon class="sun-icon" icon="lucide:sun"></iconify-icon>
       </button>
 
-      <!-- Active Queue Badge -->
-      <button class="action-icon-btn" onclick="showPageView('pendaftaran')" title="Antrean Aktif">
-        <iconify-icon icon="lucide:bell"></iconify-icon>
-        <span class="sidebar-badge" style="position: absolute; top: -5px; right: -5px; margin: 0; padding: 2px 6px;" id="headerQueueBadge">0</span>
-      </button>
-
-      <!-- Admin Profile Info -->
-      <div class="avatar-wrapper" onclick="showPageView('pengaturan')">
-        <div class="avatar-img">AD</div>
+      <!-- Active Info Profile -->
+      <div class="avatar-wrapper">
+        <div class="avatar-img" id="headerAvatar">AD</div>
         <div class="avatar-info">
-          <span class="avatar-title">Administrator</span>
-          <span class="avatar-subtitle">Klinik Berkah Sehat</span>
+          <span class="avatar-title" id="headerTitle">Administrator</span>
+          <span class="avatar-subtitle" id="headerSubtitle">Klinik Citra Medika</span>
         </div>
       </div>
     </div>
@@ -1735,523 +2374,536 @@
   <div class="system-container">
     <!-- SIDEBAR -->
     <aside>
-      <span class="sidebar-section-title">Menu Utama</span>
-      <button class="sidebar-item active" id="side-dashboard" onclick="showPageView('dashboard')">
-        <iconify-icon icon="lucide:layout-dashboard"></iconify-icon>
-        Dashboard
+      <!-- Admin Menu -->
+      <button class="sidebar-item role-only-admin active" id="side-admin-dashboard" onclick="showPageView('admin-dashboard')">
+        <iconify-icon icon="lucide:layout-dashboard"></iconify-icon> Dashboard
       </button>
-      <button class="sidebar-item" id="side-pendaftaran" onclick="showPageView('pendaftaran')">
-        <iconify-icon icon="lucide:user-plus"></iconify-icon>
-        Pendaftaran
-        <span class="sidebar-badge" id="pendingRegisterCount">0</span>
+      <button class="sidebar-item role-only-admin" id="side-admin-pasien" onclick="showPageView('admin-pasien')">
+        <iconify-icon icon="lucide:users"></iconify-icon> Data Pasien
       </button>
-      <button class="sidebar-item" id="side-pasien" onclick="showPageView('pasien')">
-        <iconify-icon icon="lucide:users"></iconify-icon>
-        Data Pasien
-        <span class="sidebar-badge" id="totalPatientsCount">0</span>
+      <button class="sidebar-item role-only-admin" id="side-admin-jadwal" onclick="showPageView('admin-jadwal')">
+        <iconify-icon icon="lucide:calendar"></iconify-icon> Jadwal Terapi
       </button>
-      <button class="sidebar-item" id="side-jadwal" onclick="showPageView('jadwal')">
-        <iconify-icon icon="lucide:calendar"></iconify-icon>
-        Jadwal Sesi
+      <button class="sidebar-item role-only-admin" id="side-admin-rekam" onclick="showPageView('admin-rekam')">
+        <iconify-icon icon="lucide:activity"></iconify-icon> Rekam Medis
       </button>
-      <button class="sidebar-item" id="side-rekam" onclick="showPageView('rekam-medis')">
-        <iconify-icon icon="lucide:activity"></iconify-icon>
-        Rekam Medis
+      <button class="sidebar-item role-only-admin" id="side-admin-users" onclick="showPageView('admin-users')">
+        <iconify-icon icon="lucide:shield-check"></iconify-icon> Kelola Users
       </button>
 
-      <span class="sidebar-section-title">Manajemen</span>
-      <button class="sidebar-item" id="side-terapis" onclick="showPageView('terapis')">
-        <iconify-icon icon="lucide:user-check"></iconify-icon>
-        Terapis
+
+      <!-- Terapis Menu -->
+      <button class="sidebar-item role-only-terapis active" id="side-terapis-dashboard" onclick="showPageView('terapis-dashboard')">
+        <iconify-icon icon="lucide:calendar-clock"></iconify-icon> Jadwal Hari Ini
       </button>
-      <button class="sidebar-item" id="side-jenis-terapi" onclick="showPageView('jenis-terapi')">
-        <iconify-icon icon="lucide:tag"></iconify-icon>
-        Jenis Terapi
-      </button>
-      <button class="sidebar-item" id="side-pembayaran" onclick="showPageView('pembayaran')">
-        <iconify-icon icon="lucide:credit-card"></iconify-icon>
-        Pembayaran
-      </button>
-      <button class="sidebar-item" id="side-laporan" onclick="showPageView('laporan')">
-        <iconify-icon icon="lucide:trending-up"></iconify-icon>
-        Laporan
+      <button class="sidebar-item role-only-terapis" id="side-terapis-rekam" onclick="showPageView('terapis-rekam')">
+        <iconify-icon icon="lucide:activity"></iconify-icon> Catatan Rekam Medis
       </button>
 
-      <span class="sidebar-section-title">Sistem</span>
-      <button class="sidebar-item" id="side-pengaturan" onclick="showPageView('pengaturan')">
-        <iconify-icon icon="lucide:settings"></iconify-icon>
-        Pengaturan
+      <!-- Pasien Menu -->
+      <button class="sidebar-item role-only-pasien active" id="side-pasien-portal" onclick="showPageView('pasien-portal')">
+        <iconify-icon icon="lucide:user-check"></iconify-icon> Status & Rekap
+      </button>
+
+      <!-- Logout -->
+      <button class="sidebar-item" id="side-logout" onclick="handleLogout()" style="color: var(--error); margin-left: auto;">
+        <iconify-icon icon="lucide:log-out"></iconify-icon> Keluar
       </button>
     </aside>
 
-    <!-- MAIN VIEW -->
     <main>
-      <!-- SYNC STATUS BANNER -->
-      <div class="sync-banner">
-        <div class="sync-status-indicator">
-          <div class="sync-dot" id="syncDot"></div>
-          <div>
-            <span class="sync-title" id="syncText">Mencoba menghubungkan database Google Sheets...</span>
-            <span class="sync-time" id="syncTime"></span>
-          </div>
-        </div>
-        <button class="btn btn-secondary" style="padding: 6px 14px; font-size: 12px;" onclick="fetchPatientsFromSheets()">
-          <iconify-icon icon="lucide:refresh-cw" style="vertical-align: middle; margin-right: 4px;"></iconify-icon>
-          Sinkronisasi Ulang
-        </button>
-      </div>
+
 
       <!-- ── 1. DASHBOARD VIEW ── -->
-      <div id="dashboardView" class="page-view active">
+      <!-- ==================== ADMIN VIEWS ==================== -->
+      <!-- 1. Admin Dashboard View -->
+      <div id="admin-dashboardView" class="page-view role-only-admin active">
         <div class="page-header">
           <div class="page-headline">
-            <h1 id="welcomeText">Selamat Pagi, Admin 👋</h1>
-            <p>Klinik Berkah Sehat · Agenda & Perkembangan Sesi Fisioterapi</p>
+            <h1>Selamat Datang, Admin 👋</h1>
+            <p>Ringkasan operasional Klinik Citra Medika saat ini.</p>
           </div>
-          <button class="btn btn-primary" onclick="openAddPatientModal()">
-            <iconify-icon icon="lucide:plus" style="font-size: 18px;"></iconify-icon>
-            Daftarkan Pasien
-          </button>
         </div>
 
-        <!-- STATS CARDS -->
         <div class="stats-container">
           <div class="stat-card">
             <div class="stat-card-header">
-              <div class="stat-card-icon teal">
-                <iconify-icon icon="lucide:users"></iconify-icon>
-              </div>
-              <span class="stat-card-trend up" id="statsTotalLabel">Aktif</span>
+              <div class="stat-card-icon teal"><iconify-icon icon="lucide:users"></iconify-icon></div>
             </div>
-            <div class="stat-card-val" id="statsTotal">0</div>
+            <div class="stat-card-val" id="statAdminTotalPasien">0</div>
             <div class="stat-label">Total Pasien Terdaftar</div>
           </div>
           <div class="stat-card">
             <div class="stat-card-header">
-              <div class="stat-card-icon blue">
-                <iconify-icon icon="lucide:calendar"></iconify-icon>
-              </div>
-              <span class="stat-card-trend up">Hari Ini</span>
+              <div class="stat-card-icon blue"><iconify-icon icon="lucide:calendar"></iconify-icon></div>
             </div>
-            <div class="stat-card-val" id="statsToday">18</div>
-            <div class="stat-label">Sesi Hari Ini</div>
+            <div class="stat-card-val" id="statAdminTotalJadwal">0</div>
+            <div class="stat-label">Total Jadwal Sesi</div>
           </div>
           <div class="stat-card">
             <div class="stat-card-header">
-              <div class="stat-card-icon amber">
-                <iconify-icon icon="lucide:clock"></iconify-icon>
-              </div>
-              <span class="stat-card-trend neutral" id="statsQueueTrend">Normal</span>
+              <div class="stat-card-icon amber"><iconify-icon icon="lucide:clock"></iconify-icon></div>
             </div>
-            <div class="stat-card-val" id="statsQueue">0</div>
-            <div class="stat-label">Menunggu Antrian</div>
+            <div class="stat-card-val" id="statAdminSesiMenunggu">0</div>
+            <div class="stat-label">Sesi Menunggu</div>
           </div>
           <div class="stat-card">
             <div class="stat-card-header">
-              <div class="stat-card-icon indigo">
-                <iconify-icon icon="lucide:user-check"></iconify-icon>
-              </div>
-              <span class="stat-card-trend up">Selesai</span>
+              <div class="stat-card-icon indigo"><iconify-icon icon="lucide:user-check"></iconify-icon></div>
             </div>
-            <div class="stat-card-val" id="statsDone">0</div>
-            <div class="stat-label">Sesi Selesai Hari Ini</div>
+            <div class="stat-card-val" id="statAdminSesiSelesai">0</div>
+            <div class="stat-label">Sesi Selesai</div>
           </div>
         </div>
 
-        <!-- MAIN PASIEN TABLE (LUXURY CARD) -->
-        <div class="luxury-card">
-          <div class="card-toolbar">
-            <div class="toolbar-left">
-              <div class="search-input-wrapper">
-                <iconify-icon icon="lucide:search"></iconify-icon>
-                <input type="text" class="search-control" placeholder="Cari nama atau ID pasien..." oninput="handleSearch(this.value)">
-              </div>
-              <div class="pill-tabs">
-                <button class="pill-tab active" onclick="setFilterTab(this, 'Semua')">Semua</button>
-                <button class="pill-tab" onclick="setFilterTab(this, 'Menunggu')">Menunggu</button>
-                <button class="pill-tab" onclick="setFilterTab(this, 'Proses')">Proses</button>
-                <button class="pill-tab" onclick="setFilterTab(this, 'Selesai')">Selesai</button>
-              </div>
+        <div class="grid-dashboard-bottom" style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-top: 24px;">
+          <div class="luxury-card" style="padding: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <span style="font-weight: 800; font-size: 16px;">📅 Jadwal Sesi Terkini</span>
+              <a href="#" onclick="showPageView('admin-jadwal')" style="color: var(--primary); font-size: 13px; font-weight: 700;">Lihat Semua →</a>
             </div>
-            <div class="toolbar-right">
-              <select class="select-control" onchange="handleTherapistFilter(this.value)">
-                <option value="">Semua Terapis</option>
-                <option>Ftr. Ahmad Fauzi</option>
-                <option>Ftr. Budi Santoso</option>
-                <option>Ftr. Sari Wahyuni</option>
-                <option>Ftr. Hendra Wijaya</option>
-              </select>
-              <button class="btn btn-secondary" onclick="exportDataToCsv()">
-                <iconify-icon icon="lucide:download" style="vertical-align: middle; margin-right: 4px;"></iconify-icon>
-                Ekspor CSV
-              </button>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID Jadwal</th>
+                    <th>Nama Pasien</th>
+                    <th>Tanggal Terapi</th>
+                    <th>Jam</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="adminDashboardJadwalList">
+                  <!-- Load dynamically -->
+                </tbody>
+              </table>
             </div>
           </div>
 
+          <div class="luxury-card" style="padding: 24px;">
+            <div style="font-weight: 800; font-size: 16px; margin-bottom: 16px;">🔔 Aktivitas Sistem</div>
+            <div class="activity-wrapper" id="adminActivityList">
+              <!-- Mock audit trail logs -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Admin Pasien View -->
+      <div id="admin-pasienView" class="page-view role-only-admin">
+        <div class="page-header">
+          <div class="page-headline">
+            <h1>Database Pasien</h1>
+            <p>Kelola seluruh data pribadi pasien Klinik Berkah Sehat.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openAddPatientModal()">
+            <iconify-icon icon="lucide:plus"></iconify-icon> Daftarkan Pasien
+          </button>
+        </div>
+
+        <div class="luxury-card">
+          <div style="padding: 20px 24px; border-bottom: 1px solid var(--border-color); display: flex; gap: 16px; align-items: center;">
+            <div class="search-input-wrapper" style="position: relative; flex: 1; max-width: 360px;">
+              <iconify-icon icon="lucide:search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-light);"></iconify-icon>
+              <input type="text" class="search-control" id="searchAdminPasien" placeholder="Cari nama, NIK, atau ID pasien..." onkeyup="filterAdminPasien(this.value)" style="width: 100%; padding: 10px 16px 10px 42px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); background: var(--bg-main); color: var(--text-main); font-family: inherit; font-size: 13px; outline: none;">
+            </div>
+          </div>
           <div class="table-container">
-            <table id="patientTable">
+            <table>
               <thead>
                 <tr>
                   <th>Pasien</th>
-                  <th>Jenis Terapi</th>
-                  <th>Terapis</th>
-                  <th>Tanggal</th>
-                  <th>Waktu</th>
-                  <th>Status</th>
-                  <th>Aksi</th>
+                  <th>NIK</th>
+                  <th>Gender / Gol. Darah</th>
+                  <th>TTL</th>
+                  <th>No. WA</th>
+                  <th>Kontak Darurat</th>
+                  <th style="text-align: right;">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="tableBody">
-                <!-- Sliced Patient Data will load dynamically -->
-              </tbody>
-            </table>
-          </div>
-
-          <!-- TABLE PAGINATION -->
-          <div class="pagination-bar">
-            <span class="pagination-description" id="paginationInfo">Menampilkan 0–0 dari 0 pasien</span>
-            <div class="pagination-buttons" id="paginationBtns">
-              <!-- Pagination controls dynamically load -->
-            </div>
-          </div>
-        </div>
-
-        <!-- BOTTOM GRID -->
-        <div class="grid-dashboard-bottom">
-          <!-- Timeline Jadwal -->
-          <div class="inner-card">
-            <div class="inner-card-title">
-              <span>📅 Jadwal Sesi Hari Ini</span>
-              <a href="#" onclick="showPageView('jadwal')">Lihat Semua →</a>
-            </div>
-            <div class="timeline-wrapper" id="scheduleList">
-              <!-- Sesi timeline loads here -->
-            </div>
-          </div>
-
-          <!-- Aktivitas Klinik -->
-          <div class="inner-card">
-            <div class="inner-card-title">
-              <span>🔔 Aktivitas Terbaru</span>
-              <a href="#">Semua →</a>
-            </div>
-            <div class="activity-wrapper" id="activityList">
-              <!-- Aktivitas audit trail loads here -->
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── 2. PENDAFTARAN VIEW ── -->
-      <div id="pendaftaranView" class="page-view">
-        <div class="page-header">
-          <div class="page-headline">
-            <h1>Pendaftaran Pasien Aktif / Menunggu</h1>
-            <p>Mengelola data pasien yang sedang mengantre sesi terapi hari ini.</p>
-          </div>
-          <button class="btn btn-primary" onclick="openAddPatientModal()">＋ Tambah Pendaftaran</button>
-        </div>
-        <div class="luxury-card">
-          <div class="table-container">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Nama Pasien</th>
-                  <th>Jenis Terapi</th>
-                  <th>Terapis</th>
-                  <th>Jadwal Sesi</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody id="pendaftaranList">
-                <!-- Dynamic queue data -->
+              <tbody id="adminPasienTableBody">
+                <!-- Load Pasien data dynamically -->
               </tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- ── 3. DATA PASIEN VIEW ── -->
-      <div id="pasienView" class="page-view">
+      <!-- 3. Admin Jadwal View -->
+      <div id="admin-jadwalView" class="page-view role-only-admin">
         <div class="page-header">
           <div class="page-headline">
-            <h1>Database Rekam Pasien</h1>
-            <p>Daftar seluruh pasien yang terdaftar di dalam database klinik fisioterapi.</p>
+            <h1>Jadwal Terapi Pasien</h1>
+            <p>Atur tanggal, jam, dan status janji temu fisioterapi pasien.</p>
           </div>
-        </div>
-        <div class="luxury-card">
-          <div class="table-container">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID Pasien</th>
-                  <th>Nama Lengkap</th>
-                  <th>Layanan Terapi Terakhir</th>
-                  <th>Terapis Penanggung Jawab</th>
-                  <th>Tanggal Terdaftar</th>
-                  <th>Status Kunjungan</th>
-                </tr>
-              </thead>
-              <tbody id="pasienList">
-                <!-- Dynamic patient database -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── 4. JADWAL SESI VIEW ── -->
-      <div id="jadwalView" class="page-view">
-        <div class="page-header">
-          <div class="page-headline">
-            <h1>Jadwal Sesi & Agenda Klinik</h1>
-            <p>Pengaturan detail pembagian ruang terapi, jadwal jam, serta pembimbing terapis.</p>
-          </div>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 16px;" id="jadwalSesiDetailList">
-          <!-- Timetable schedule grid -->
-        </div>
-      </div>
-
-      <!-- ── 5. REKAM MEDIS VIEW ── -->
-      <div id="rekam-medisView" class="page-view">
-        <div class="page-header">
-          <div class="page-headline">
-            <h1>Arsip Rekam Medis Pasien</h1>
-            <p>Keluhan utama, riwayat diagnosis, dan program latihan/fisioterapi pasien.</p>
-          </div>
-        </div>
-        <div class="luxury-card">
-          <div class="table-container">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID Pasien</th>
-                  <th>Nama Pasien</th>
-                  <th>Diagnosa Utama / Keluhan</th>
-                  <th>Catatan Program Terapi</th>
-                  <th>Pemeriksa / Terapis</th>
-                </tr>
-              </thead>
-              <tbody id="rekamMedisList">
-                <!-- Medical history rows -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── 6. TERAPIS VIEW ── -->
-      <div id="terapisView" class="page-view">
-        <div class="page-header">
-          <div class="page-headline">
-            <h1>Data Spesialis Terapis</h1>
-            <p>Daftar tenaga medis fisioterapi beserta spesialisasi dan beban kerja hari ini.</p>
-          </div>
-        </div>
-        <div class="cards-grid" id="terapisListContainer">
-          <!-- Therapist cards load here -->
-        </div>
-      </div>
-
-      <!-- ── 7. JENIS TERAPI VIEW ── -->
-      <div id="jenis-terapiView" class="page-view">
-        <div class="page-header">
-          <div class="page-headline">
-            <h1>Katalog Layanan Terapi Fisik</h1>
-            <p>Daftar lengkap metode fisioterapi, alokasi waktu sesi, dan estimasi biaya.</p>
-          </div>
-        </div>
-        <div class="cards-grid" id="jenisTerapiContainer">
-          <!-- Therapy katalog cards load here -->
-        </div>
-      </div>
-
-      <!-- ── 8. PEMBAYARAN VIEW ── -->
-      <div id="pembayaranView" class="page-view">
-        <div class="page-header">
-          <div class="page-headline">
-            <h1>Invoice & Riwayat Pembayaran</h1>
-            <p>Catatan penagihan billing, metode pembayaran, serta riwayat lunas pasien.</p>
-          </div>
-        </div>
-        <div class="luxury-card">
-          <div class="table-container">
-            <table>
-              <thead>
-                <tr>
-                  <th>No. Invoice</th>
-                  <th>Nama Pasien</th>
-                  <th>Layanan Terapi</th>
-                  <th>Metode Pembayaran</th>
-                  <th>Total Billing</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody id="pembayaranList">
-                <!-- Payment log rows -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── 9. LAPORAN VIEW ── -->
-      <div id="laporanView" class="page-view">
-        <div class="page-header">
-          <div class="page-headline">
-            <h1>Laporan Analisis & Statistik Klinik</h1>
-            <p>Statistik operasional penanganan pasien terfavorit serta ringkasan finansial.</p>
-          </div>
-        </div>
-        
-        <div class="chart-container-split">
-          <!-- Chart Pembagian Layanan -->
-          <div class="chart-box">
-            <h3 class="chart-box-title">Pembagian Sesi Berdasarkan Jenis Terapi</h3>
-            <div class="chart-bar-group" id="terapiDistributionChart">
-              <!-- CSS bars chart dynamically calculated -->
-            </div>
-          </div>
-
-          <!-- Fin Summary -->
-          <div class="chart-box" style="display: flex; flex-direction: column; justify-content: center;">
-            <h3 class="chart-box-title">Ringkasan Data Finansial</h3>
-            <div class="fin-list">
-              <div class="fin-row">
-                <span class="fin-label">Total Pasien Terdaftar</span>
-                <span class="fin-value" id="reportTotalCount">0 Pasien</span>
-              </div>
-              <div class="fin-row">
-                <span class="fin-label">Estimasi Pendapatan Hari Ini</span>
-                <span class="fin-value" style="color: var(--success); font-weight: 800;">Rp 4.500.000</span>
-              </div>
-              <div class="fin-row">
-                <span class="fin-label">Sesi Selesai (Live)</span>
-                <span class="fin-value" id="reportDoneCount">0 Sesi</span>
-              </div>
-              <div class="fin-row">
-                <span class="fin-label">Sesi Mengantri (Live)</span>
-                <span class="fin-value" id="reportQueueCount">0 Sesi</span>
-              </div>
-              <div class="fin-row">
-                <span class="fin-label">Rasio Kehadiran Sesi</span>
-                <span class="fin-value">94.8%</span>
-              </div>
-              <div class="fin-row">
-                <span class="fin-label">Layanan Terfavorit</span>
-                <span class="fin-value" style="color: var(--primary);">Terapi Muskuloskeletal</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── 10. PENGATURAN VIEW ── -->
-      <div id="pengaturanView" class="page-view">
-        <div class="page-header">
-          <div class="page-headline">
-            <h1>Pengaturan Integrasi Database</h1>
-            <p>Hubungkan website ke Google Sheets menggunakan API Google Apps Script Web App.</p>
-          </div>
-        </div>
-
-        <div class="instruction-card" style="background: var(--success-pale); border-color: var(--success); display: flex; align-items: center; gap: 12px;">
-          <iconify-icon icon="lucide:check-circle" style="font-size: 24px; color: var(--success); flex-shrink: 0;"></iconify-icon>
-          <div>
-            <strong style="color: var(--success);">Koneksi Database Aktif & Terhubung</strong><br>
-            Sistem Klinik Berkah Sehat saat ini telah tersambung secara otomatis dengan Google Sheets Anda. Seluruh input data pasien baru akan langsung masuk ke spreadsheet.
-          </div>
-        </div>
-
-        <div class="luxury-card" style="padding: 28px;">
-          <div class="form-group" style="margin-bottom: 20px;">
-            <label class="form-label" style="font-size:13px; font-weight:700;">Google Apps Script Web App URL</label>
-            <input type="text" class="form-input" id="cfgAppsScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" style="margin-top: 8px;">
-            <p style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">URL ini digunakan untuk menyimpan pendaftaran pasien langsung ke Google Sheets Anda secara otomatis.</p>
-          </div>
-          <button class="btn btn-primary" onclick="saveSettings()">
-            <iconify-icon icon="lucide:save" style="vertical-align: middle; margin-right: 4px;"></iconify-icon>
-            Simpan & Hubungkan Database
+          <button class="btn btn-primary" onclick="openAddJadwalModal()">
+            <iconify-icon icon="lucide:plus"></iconify-icon> Buat Jadwal Baru
           </button>
+        </div>
+
+        <div class="luxury-card">
+          <div style="padding: 20px 24px; border-bottom: 1px solid var(--border-color); display: flex; gap: 16px; align-items: center;">
+            <div class="search-input-wrapper" style="position: relative; flex: 1; max-width: 360px;">
+              <iconify-icon icon="lucide:search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-light);"></iconify-icon>
+              <input type="text" class="search-control" id="searchAdminJadwal" placeholder="Cari nama pasien, ID, atau status..." onkeyup="filterAdminJadwal(this.value)" style="width: 100%; padding: 10px 16px 10px 42px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); background: var(--bg-main); color: var(--text-main); font-family: inherit; font-size: 13px; outline: none;">
+            </div>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Jadwal</th>
+                  <th>ID / Nama Pasien</th>
+                  <th>Tanggal Terapi</th>
+                  <th>Jam</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminJadwalTableBody">
+                <!-- Load Jadwal data dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Admin Rekam Medis View -->
+      <div id="admin-rekamView" class="page-view role-only-admin">
+        <div class="page-header">
+          <div class="page-headline">
+            <h1>Arsip Rekam Medis</h1>
+            <p>Daftar seluruh rekam medis pasien yang diinput oleh fisioterapis.</p>
+          </div>
+        </div>
+
+        <div class="luxury-card">
+          <div style="padding: 20px 24px; border-bottom: 1px solid var(--border-color); display: flex; gap: 16px; align-items: center;">
+            <div class="search-input-wrapper" style="position: relative; flex: 1; max-width: 360px;">
+              <iconify-icon icon="lucide:search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-light);"></iconify-icon>
+              <input type="text" class="search-control" id="searchAdminRekam" placeholder="Cari nama pasien, diagnosa, atau terapis..." onkeyup="filterAdminRekam(this.value)" style="width: 100%; padding: 10px 16px 10px 42px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); background: var(--bg-main); color: var(--text-main); font-family: inherit; font-size: 13px; outline: none;">
+            </div>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Rekam</th>
+                  <th>ID / Nama Pasien</th>
+                  <th>Tanggal</th>
+                  <th>Diagnosa / Tindakan</th>
+                  <th>Catatan Fisioterapi</th>
+                  <th>Fisioterapis</th>
+                  <th style="text-align: right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminRekamTableBody">
+                <!-- Load RM data dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Admin Users View -->
+      <div id="admin-usersView" class="page-view role-only-admin">
+        <div class="page-header">
+          <div class="page-headline">
+            <h1>Kelola Users & Hak Akses</h1>
+            <p>Buat dan kelola akun pengguna staf Admin, Terapis, dan Pasien terhubung.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openAddUserModal()">
+            <iconify-icon icon="lucide:plus"></iconify-icon> Tambah User Baru
+          </button>
+        </div>
+
+        <div class="luxury-card">
+          <div style="padding: 20px 24px; border-bottom: 1px solid var(--border-color); display: flex; gap: 16px; align-items: center;">
+            <div class="search-input-wrapper" style="position: relative; flex: 1; max-width: 360px;">
+              <iconify-icon icon="lucide:search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-light);"></iconify-icon>
+              <input type="text" class="search-control" id="searchAdminUsers" placeholder="Cari username, role, atau pasien terhubung..." onkeyup="filterAdminUsers(this.value)" style="width: 100%; padding: 10px 16px 10px 42px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); background: var(--bg-main); color: var(--text-main); font-family: inherit; font-size: 13px; outline: none;">
+            </div>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Password (Masked)</th>
+                  <th>Role / Peran</th>
+                  <th>ID Pasien Terhubung</th>
+                  <th style="text-align: right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTableBody">
+                <!-- Load Users data dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- ==================== TERAPIS VIEWS ==================== -->
+      <!-- 7. Terapis Dashboard View (Jadwal Terapi) -->
+      <div id="terapis-dashboardView" class="page-view role-only-terapis">
+        <div class="page-header">
+          <div class="page-headline">
+            <h1>Jadwal Tugas Fisioterapis 👋</h1>
+            <p>Daftar janji terapi yang harus ditangani hari ini.</p>
+          </div>
+        </div>
+
+        <div class="luxury-card">
+          <div style="padding: 20px 24px; border-bottom: 1px solid var(--border-color); display: flex; gap: 16px; align-items: center;">
+            <div class="search-input-wrapper" style="position: relative; flex: 1; max-width: 360px;">
+              <iconify-icon icon="lucide:search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-light);"></iconify-icon>
+              <input type="text" class="search-control" id="searchTerapisJadwal" placeholder="Cari nama pasien atau ID..." onkeyup="filterTerapisJadwal(this.value)" style="width: 100%; padding: 10px 16px 10px 42px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); background: var(--bg-main); color: var(--text-main); font-family: inherit; font-size: 13px; outline: none;">
+            </div>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Jadwal</th>
+                  <th>ID Pasien</th>
+                  <th>Nama Pasien</th>
+                  <th>Tanggal Terapi</th>
+                  <th>Jam Sesi</th>
+                  <th>Status</th>
+                  <th>Tindakan Rekam Medis</th>
+                </tr>
+              </thead>
+              <tbody id="terapisJadwalTableBody">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Terapis Rekam Medis View (Arsip & Input RM) -->
+      <div id="terapis-rekamView" class="page-view role-only-terapis">
+        <div class="page-header">
+          <div class="page-headline">
+            <h1>Catatan & Rekam Medis Pasien</h1>
+            <p>Input rekam medis baru dan pantau riwayat tindakan terapi sebelumnya.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openAddRekamMedisModal()">
+            <iconify-icon icon="lucide:plus"></iconify-icon> Tulis Rekam Medis Manual
+          </button>
+        </div>
+
+        <div class="luxury-card">
+          <div style="padding: 20px 24px; border-bottom: 1px solid var(--border-color); display: flex; gap: 16px; align-items: center;">
+            <div class="search-input-wrapper" style="position: relative; flex: 1; max-width: 360px;">
+              <iconify-icon icon="lucide:search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-light);"></iconify-icon>
+              <input type="text" class="search-control" id="searchTerapisRekam" placeholder="Cari nama pasien atau diagnosa..." onkeyup="filterTerapisRekam(this.value)" style="width: 100%; padding: 10px 16px 10px 42px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); background: var(--bg-main); color: var(--text-main); font-family: inherit; font-size: 13px; outline: none;">
+            </div>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Rekam</th>
+                  <th>Nama Pasien</th>
+                  <th>Tanggal</th>
+                  <th>Keluhan Utama</th>
+                  <th>Diagnosis Fisioterapi</th>
+                  <th>Tindakan / Terapi</th>
+                  <th>Catatan / Evaluasi</th>
+                </tr>
+              </thead>
+              <tbody id="terapisRekamTableBody">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PASIEN PORTAL VIEW ==================== -->
+      <!-- 9. Pasien Portal View -->
+      <div id="pasien-portalView" class="page-view role-only-pasien">
+        <div class="page-header" style="border-bottom: 2px solid var(--border-color); padding-bottom: 20px; margin-bottom: 28px;">
+          <div class="page-headline">
+            <h1 style="color: var(--primary); font-size: 30px;">📋 Portal Pasien Klinik</h1>
+            <p>Status pendaftaran, jadwal terapi, dan rekapitulasi laporan fisioterapi Anda.</p>
+          </div>
+
+        </div>
+
+        <!-- Layout grid for Patient Portal Info -->
+        <div id="pasienPortalPrintArea" style="display: flex; flex-direction: column; gap: 28px;">
+          
+          <!-- Pasien Profil Card -->
+          <div class="luxury-card" style="padding: 24px; background: linear-gradient(135deg, var(--bg-card), var(--primary-pale)); border-left: 6px solid var(--primary);">
+            <h3 style="margin-bottom: 16px; color: var(--primary); display:flex; align-items:center; gap:8px;">
+              <iconify-icon icon="lucide:user"></iconify-icon> Identitas Pribadi Pasien
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; font-size: 13px;">
+              <div><strong style="color: var(--text-muted);">ID Pasien:</strong> <span style="font-weight: 700; color: var(--primary);" id="pPortalId">-</span></div>
+              <div><strong style="color: var(--text-muted);">Nama Lengkap:</strong> <span style="font-weight: 700;" id="pPortalNama">-</span></div>
+              <div><strong style="color: var(--text-muted);">NIK:</strong> <span id="pPortalNik">-</span></div>
+              <div><strong style="color: var(--text-muted);">Jenis Kelamin:</strong> <span id="pPortalJk">-</span></div>
+              <div><strong style="color: var(--text-muted);">Gol. Darah:</strong> <span id="pPortalGol">-</span></div>
+              <div><strong style="color: var(--text-muted);">Tempat, Tgl Lahir:</strong> <span id="pPortalTtl">-</span></div>
+              <div><strong style="color: var(--text-muted);">Pekerjaan:</strong> <span id="pPortalPekerjaan">-</span></div>
+              <div><strong style="color: var(--text-muted);">Alamat:</strong> <span id="pPortalAlamat">-</span></div>
+              <div><strong style="color: var(--text-muted);">No. WA:</strong> <span id="pPortalWa">-</span></div>
+              <div><strong style="color: var(--text-muted);">Kontak Darurat:</strong> <span id="pPortalKontak">-</span></div>
+            </div>
+          </div>
+
+          <!-- Pasien Jadwal Sesi Card -->
+          <div class="luxury-card" style="padding: 24px;">
+            <h3 style="margin-bottom: 16px; display:flex; align-items:center; gap:8px;">
+              <iconify-icon icon="lucide:calendar" style="color: var(--primary);"></iconify-icon> Status Jadwal Terapi Anda
+            </h3>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID Jadwal</th>
+                    <th>Tanggal Terapi</th>
+                    <th>Jam Sesi</th>
+                    <th>Status Pertemuan</th>
+                  </tr>
+                </thead>
+                <tbody id="pPortalJadwalTableBody">
+                  <!-- Load dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pasien Rekam Medis Card -->
+          <div class="luxury-card" style="padding: 24px;">
+            <h3 style="margin-bottom: 16px; display:flex; align-items:center; gap:8px;">
+              <iconify-icon icon="lucide:activity" style="color: var(--primary);"></iconify-icon> Rekap Laporan & Catatan Klinis Fisioterapi
+            </h3>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID Rekam</th>
+                    <th>Tanggal Terapi</th>
+                    <th>Keluhan Utama</th>
+                    <th>Diagnosa Medis</th>
+                    <th>Tindakan / Terapi</th>
+                    <th>Fisioterapis</th>
+                    <th>Catatan Evaluasi</th>
+                  </tr>
+                </thead>
+                <tbody id="pPortalRekamTableBody">
+                  <!-- Load dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </main>
   </div>
 
-  <!-- MODAL: DAFTAR PASIEN BARU -->
+  <!-- MODAL 1: DAFTAR PASIEN BARU (10 Fields) -->
   <div class="modal-overlay" id="addPatientModal" onclick="closeModalOutside(event, 'addPatientModal')">
-    <div class="modal-box">
+    <div class="modal-box" style="width: 650px;">
       <div class="modal-header">
         <h2 class="modal-title">Daftarkan Pasien Baru</h2>
         <button class="modal-close-btn" onclick="closeAddPatientModal()">✕</button>
       </div>
 
-      <div class="form-grid">
-        <div class="form-section-divider" style="border:none; padding-top:0;">Data Pribadi Pasien</div>
-        
+      <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 20px;">
+        <div class="form-group">
+          <label class="form-label">ID Pasien *</label>
+          <input type="text" class="form-input" id="fIdPasien" placeholder="Contoh: PT-2519" required>
+        </div>
         <div class="form-group">
           <label class="form-label">Nama Lengkap *</label>
           <input type="text" class="form-input" id="fNama" placeholder="Budi Santoso" required>
         </div>
         <div class="form-group">
-          <label class="form-label">No. KTP / NIK</label>
-          <input type="text" class="form-input" id="fKtp" placeholder="3271xxxxxxxxxxxx">
+          <label class="form-label">NIK (No. KTP) *</label>
+          <input type="text" class="form-input" id="fNik" placeholder="3271xxxxxxxxxxxx" required>
         </div>
         <div class="form-group">
-          <label class="form-label">Tanggal Lahir</label>
-          <input type="date" class="form-input" id="fTglLahir">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Jenis Kelamin</label>
-          <select class="form-select" id="fGender">
+          <label class="form-label">Jenis Kelamin *</label>
+          <select class="form-select" id="fJk" required>
             <option value="">Pilih...</option>
             <option>Laki-laki</option>
             <option>Perempuan</option>
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label">No. Handphone *</label>
-          <input type="tel" class="form-input" id="fPhone" placeholder="08xxxxxxxxxx" required>
+          <label class="form-label">Golongan Darah</label>
+          <input type="text" class="form-input" id="fGolDarah" placeholder="A / B / AB / O">
         </div>
         <div class="form-group">
-          <label class="form-label">Email</label>
-          <input type="email" class="form-input" id="fEmail" placeholder="email@contoh.com">
+          <label class="form-label">Tempat & Tgl Lahir (TTL)</label>
+          <input type="text" class="form-input" id="fTtl" placeholder="Pekalongan, 12-08-1995">
         </div>
+        <div class="form-group" style="grid-column: span 2;">
+          <label class="form-label">Alamat Lengkap</label>
+          <input type="text" class="form-input" id="fAlamat" placeholder="Jl. Raya No. 123">
+        </div>
+        <div class="form-group">
+          <label class="form-label">No. WA *</label>
+          <input type="tel" class="form-input" id="fNoWa" placeholder="08xxxxxxxxxx" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pekerjaan</label>
+          <input type="text" class="form-input" id="fPekerjaan" placeholder="Karyawan Swasta">
+        </div>
+        <div class="form-group" style="grid-column: span 2;">
+          <label class="form-label">Kontak Darurat (Nama & No. HP)</label>
+          <input type="text" class="form-input" id="fKontakDarurat" placeholder="Istri - 0812xxxxxxxx">
+        </div>
+      </div>
 
-        <div class="form-section-divider">Jadwal & Detail Terapi</div>
-        
+      <div class="modal-footer" style="padding: 16px 20px;">
+        <button class="btn btn-secondary" onclick="closeAddPatientModal()">Batal</button>
+        <button class="btn btn-primary" id="btnSimpanPasien" onclick="submitPasienBaru()">Simpan Data Pasien</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: DETAIL MEDICAL CARD PASIEN -->
+  <div class="modal-overlay" id="patientDetailModal" onclick="closeModalOutside(event, 'patientDetailModal')">
+    <div class="modal-box" style="width: 620px;">
+      <div class="modal-header">
+        <h2 class="modal-title">Kartu Rekam Medis Pasien</h2>
+        <button class="modal-close-btn" onclick="closePatientDetailModal()">✕</button>
+      </div>
+      <div id="patientDetailContent" style="padding: 20px;">
+        <!-- Dynamic Patient Medical Card Content Loads Here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: BUAT JADWAL BARU -->
+  <div class="modal-overlay" id="addJadwalModal" onclick="closeModalOutside(event, 'addJadwalModal')">
+    <div class="modal-box" style="width: 500px;">
+      <div class="modal-header">
+        <h2 class="modal-title">Buat Jadwal Terapi Baru</h2>
+        <button class="modal-close-btn" onclick="closeAddJadwalModal()">✕</button>
+      </div>
+
+      <div class="form-grid" style="display: flex; flex-direction: column; gap: 16px; padding: 20px;">
         <div class="form-group">
-          <label class="form-label">Jenis Terapi *</label>
-          <select class="form-select" id="fTerapi" required>
-            <option value="">Pilih Terapi...</option>
-            <option>Terapi Muskuloskeletal</option>
-            <option>Terapi Neurologis</option>
-            <option>Terapi Pediatri</option>
-            <option>Terapi Olahraga</option>
-            <option>Terapi Geriatri</option>
-            <option>Terapi Kardiorespirasi</option>
+          <label class="form-label">Pilih Pasien *</label>
+          <select class="form-select" id="jPasienId" required>
+            <!-- Loaded dynamically from Pasien array -->
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label">Terapis *</label>
-          <select class="form-select" id="fTerapis" required>
-            <option value="">Pilih Terapis...</option>
-            <option>Ftr. Ahmad Fauzi</option>
-            <option>Ftr. Budi Santoso</option>
-            <option>Ftr. Sari Wahyuni</option>
-            <option>Ftr. Hendra Wijaya</option>
-          </select>
+          <label class="form-label">Tanggal Terapi *</label>
+          <input type="date" class="form-input" id="jTanggal" required>
         </div>
         <div class="form-group">
-          <label class="form-label">Tanggal Kunjungan *</label>
-          <input type="date" class="form-input" id="fTanggal" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Jam Kunjungan *</label>
-          <select class="form-select" id="fJam" required>
-            <option value="">Pilih Jam...</option>
+          <label class="form-label">Jam Sesi *</label>
+          <select class="form-select" id="jJam" required>
             <option>08:00</option><option>08:30</option>
             <option>09:00</option><option>09:30</option>
             <option>10:00</option><option>10:30</option>
@@ -2260,29 +2912,114 @@
             <option>14:30</option><option>15:00</option>
           </select>
         </div>
-        <div class="form-group form-full-col">
-          <label class="form-label">Keluhan Utama / Catatan Klinis</label>
-          <textarea class="form-textarea" id="fKeluhan" placeholder="Deskripsikan keluhan nyeri, lokasi cidera, atau riwayat pasca operasi..."></textarea>
+        <div class="form-group">
+          <label class="form-label">Status Terapi</label>
+          <select class="form-select" id="jStatus">
+            <option value="menunggu">Menunggu</option>
+            <option value="proses">Proses</option>
+            <option value="selesai">Selesai</option>
+            <option value="batal">Batal</option>
+          </select>
         </div>
       </div>
 
-      <div class="modal-footer">
-        <button class="btn btn-secondary" onclick="closeAddPatientModal()">Batal</button>
-        <button class="btn btn-primary" id="btnSimpan" onclick="submitRegistration()">Daftarkan Pasien</button>
+      <div class="modal-footer" style="padding: 16px 20px;">
+        <button class="btn btn-secondary" onclick="closeAddJadwalModal()">Batal</button>
+        <button class="btn btn-primary" onclick="submitJadwalBaru()">Simpan Jadwal</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: DETAIL MEDICAL CARD PASIEN -->
-  <div class="modal-overlay" id="patientDetailModal" onclick="closeModalOutside(event, 'patientDetailModal')">
-    <div class="modal-box" style="width: 620px;">
+  <!-- MODAL 4: TAMBAH USER BARU -->
+  <div class="modal-overlay" id="addUserModal" onclick="closeModalOutside(event, 'addUserModal')">
+    <div class="modal-box" style="width: 500px;">
       <div class="modal-header">
-        <h2 class="modal-title">Kartu Rekam Medis Pasien</h2>
-        <button class="modal-close-btn" onclick="closePatientDetailModal()">✕</button>
+        <h2 class="modal-title">Tambah Pengguna Baru</h2>
+        <button class="modal-close-btn" onclick="closeAddUserModal()">✕</button>
       </div>
-      
-      <div id="patientDetailContent">
-        <!-- Dynamic Patient Medical Card Content Loads Here -->
+
+      <div class="form-grid" style="display: flex; flex-direction: column; gap: 16px; padding: 20px;">
+        <div class="form-group">
+          <label class="form-label">Username *</label>
+          <input type="text" class="form-input" id="uUsername" placeholder="Contoh: ahmad" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password *</label>
+          <input type="password" class="form-input" id="uPassword" placeholder="Kata sandi" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Role / Peran *</label>
+          <select class="form-select" id="uRole" required onchange="toggleUserLinkedPasien(this.value)">
+            <option value="Admin">Admin</option>
+            <option value="Terapis">Terapis</option>
+            <option value="Pasien">Pasien</option>
+          </select>
+        </div>
+        <div class="form-group" id="linkedPasienGroup" style="display: none;">
+          <label class="form-label">Hubungkan dengan Pasien</label>
+          <select class="form-select" id="uIdPasienLinked">
+            <option value="">-- Pilih Pasien --</option>
+            <!-- Loaded dynamically -->
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="padding: 16px 20px;">
+        <button class="btn btn-secondary" onclick="closeAddUserModal()">Batal</button>
+        <button class="btn btn-primary" onclick="submitUserBaru()">Simpan User</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: TAMBAH REKAM MEDIS BARU -->
+  <div class="modal-overlay" id="addRekamMedisModal" onclick="closeModalOutside(event, 'addRekamMedisModal')">
+    <div class="modal-box" style="width: 600px;">
+      <div class="modal-header">
+        <h2 class="modal-title">Input Rekam Medis Pasien</h2>
+        <button class="modal-close-btn" onclick="closeAddRekamMedisModal()">✕</button>
+      </div>
+
+      <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 20px;">
+        <div class="form-group" style="grid-column: span 2;">
+          <label class="form-label">Pilih Pasien *</label>
+          <select class="form-select" id="rmPasienId" required>
+            <!-- Loaded dynamically -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tanggal Sesi *</label>
+          <input type="date" class="form-input" id="rmTanggal" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ID Fisioterapis *</label>
+          <select class="form-select" id="rmIdFisio" required>
+            <option value="">-- Pilih Fisioterapis --</option>
+            <option value="Ftr. Ahmad Fauzi">Ftr. Ahmad Fauzi</option>
+            <option value="Ftr. Budi Santoso">Ftr. Budi Santoso</option>
+            <option value="Ftr. Sari Wahyuni">Ftr. Sari Wahyuni</option>
+          </select>
+        </div>
+        <div class="form-group" style="grid-column: span 2;">
+          <label class="form-label">Keluhan Utama *</label>
+          <input type="text" class="form-input" id="rmKeluhan" placeholder="Keluhan utama pasien" required>
+        </div>
+        <div class="form-group" style="grid-column: span 2;">
+          <label class="form-label">Diagnosa Fisioterapi *</label>
+          <input type="text" class="form-input" id="rmDiagnosa" placeholder="Diagnosa fisioterapi" required>
+        </div>
+        <div class="form-group" style="grid-column: span 2;">
+          <label class="form-label">Tindakan / Terapi Fisik *</label>
+          <input type="text" class="form-input" id="rmTindakan" placeholder="Tindakan terapi yang dilakukan" required>
+        </div>
+        <div class="form-group" style="grid-column: span 2;">
+          <label class="form-label">Catatan Fisioterapi / Evaluasi</label>
+          <textarea class="form-textarea" id="rmCatatan" placeholder="Catatan tambahan perkembangan gerak pasien..."></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="padding: 16px 20px;">
+        <button class="btn btn-secondary" onclick="closeAddRekamMedisModal()">Batal</button>
+        <button class="btn btn-primary" onclick="submitRekamMedisBaru()">Simpan Rekam Medis</button>
       </div>
     </div>
   </div>
@@ -2295,103 +3032,306 @@
 
   <!-- ── CORE LOGIC & CONTROLLERS ── -->
   <script>
-    /* ── LOCAL STORAGE CONFIGURATION ── */
-    let APPS_SCRIPT_URL = localStorage.getItem("APPS_SCRIPT_URL") || "https://script.google.com/macros/s/AKfycbz7M62HsofcuhA77MoAxZy5AHSSPENSWJHS-UTi-tzRFoJQj2_6lcJ6blUmpX7oQ8kDjg/exec";
+    /* ── LOCAL STORAGE CONFIGURATION & INITIAL MOCK DATABASE ── */
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzhDexb2k_fvxXqa7YubZLnK0Pc_l6jUZL35PlqthJ0MtuqyTxfyf2utKm6XldxDm6h/exec";
 
-    /* ── DATA MATRIKS (18 DATA INTEGRITAS TERSTRUKTUR) ── */
+
+    const defaultPasien = [
+      { ID_Pasien: "PT-2501", Nama: "Siti Aminah", NIK: "3326012405950001", JK: "Perempuan", Gol_Darah: "O", TTL: "Pekalongan, 24-05-1995", Alamat: "Jl. Dahlia No. 12, Kedungwuni, Pekalongan", No_WA: "081234567890", Pekerjaan: "Ibu Rumah Tangga", Kontak_Darurat: "Suami - 081298765432" },
+      { ID_Pasien: "PT-2502", Nama: "Budi Pratama", NIK: "3326051208880003", JK: "Laki-laki", Gol_Darah: "A", TTL: "Kajen, 12-08-1988", Alamat: "Perum Kajen Indah Blok B/4, Kajen", No_WA: "085712345678", Pekerjaan: "Pegawai Negeri Sipil", Kontak_Darurat: "Istri - 085798765432" },
+      { ID_Pasien: "PT-2503", Nama: "Megawati Sukma", NIK: "3326101509920002", JK: "Perempuan", Gol_Darah: "B", TTL: "Wiradesa, 15-09-1992", Alamat: "Jl. Ahmad Yani No. 56, Wiradesa", No_WA: "089612345678", Pekerjaan: "Karyawan Swasta", Kontak_Darurat: "Ibu - 089698765432" },
+      { ID_Pasien: "PT-2504", Nama: "Hendra Jaya", NIK: "3326153011900004", JK: "Laki-laki", Gol_Darah: "AB", TTL: "Kajen, 30-11-1990", Alamat: "Desa Kebonrowo Gg. 3, Kajen", No_WA: "081312345678", Pekerjaan: "Wiraswasta", Kontak_Darurat: "Kakak - 081398765432" },
+      { ID_Pasien: "PT-2505", Nama: "Rina Herawati", NIK: "3326200210750001", JK: "Perempuan", Gol_Darah: "O", TTL: "Pekalongan, 02-10-1975", Alamat: "Jl. Melati No. 89, Wonopringgo", No_WA: "082112345678", Pekerjaan: "Guru", Kontak_Darurat: "Anak - 082198765432" }
+    ];
+
+    const defaultRekamMedis = [
+      { ID_Rekam: "RM-1001", ID_Pasien: "PT-2501", Tanggal: "2025-06-09", Keluhan: "Nyeri sendi lutut kanan kronis pasca berjalan jauh", Diagnosa: "Osteoarthritis Genu Dextra Stage II", Tindakan: "Terapi Ultrasound & Latihan Isometric Quadriceps", Catatan_Fisio: "Nyeri berkurang dari skala 6 ke 4. Pasien disarankan kompres hangat.", ID_Fisioterapis: "Ftr. Ahmad Fauzi" },
+      { ID_Rekam: "RM-1002", ID_Pasien: "PT-2502", Tanggal: "2025-06-09", Keluhan: "Latihan keseimbangan motorik pasca stroke iskemik ringan", Diagnosa: "Hemiparese Sinistra Pasca Stroke Iskemik", Tindakan: "Latihan Range of Motion (ROM) Aktif & Balance Exercise", Catatan_Fisio: "Keseimbangan dinamis mulai meningkat. Latihan mandiri di rumah dianjurkan.", ID_Fisioterapis: "Ftr. Budi Santoso" },
+      { ID_Rekam: "RM-1003", ID_Pasien: "PT-2503", Tanggal: "2025-06-09", Keluhan: "Peningkatan gerak motorik kasar pada kelumpuhan otak ringan", Diagnosa: "Delayed Development e.c Susp. Cerebral Palsy", Tindakan: "Sensory Integration & Neuro Developmental Treatment (NDT)", Catatan_Fisio: "Pasien menunjukkan perbaikan dalam memegang mainan koordinasi tangan.", ID_Fisioterapis: "Ftr. Sari Wahyuni" },
+      { ID_Rekam: "RM-1004", ID_Pasien: "PT-2504", Tanggal: "2025-06-09", Keluhan: "Pemulihan nyeri ligamen kaki pasca cedera futsal", Diagnosa: "Sprain Ankle Grade II Sinistra", Tindakan: "Terapi TENS & Cryotherapy (Terapi Es)", Catatan_Fisio: "Bengkak mulai mereda, nyeri tekan berkurang. Istirahatkan kaki dari futsal.", ID_Fisioterapis: "Ftr. Hendra Wijaya" }
+    ];
+
+    const defaultJadwal = [
+      { ID_Jadwal: "JW-2001", ID_Pasien: "PT-2501", Tanggal_Terapi: "2025-06-09", Jam: "08:00", Status: "selesai" },
+      { ID_Jadwal: "JW-2002", ID_Pasien: "PT-2502", Tanggal_Terapi: "2025-06-09", Jam: "08:30", Status: "selesai" },
+      { ID_Jadwal: "JW-2003", ID_Pasien: "PT-2503", Tanggal_Terapi: "2025-06-09", Jam: "09:00", Status: "proses" },
+      { ID_Jadwal: "JW-2004", ID_Pasien: "PT-2504", Tanggal_Terapi: "2025-06-09", Jam: "09:30", Status: "menunggu" },
+      { ID_Jadwal: "JW-2005", ID_Pasien: "PT-2505", Tanggal_Terapi: "2025-06-09", Jam: "10:00", Status: "menunggu" }
+    ];
+
+    const defaultUsers = [
+      { Username: "admin", Password: "admin123", Role: "Admin", ID_Pasien_Linked: "" },
+      { Username: "terapis", Password: "terapis123", Role: "Terapis", ID_Pasien_Linked: "" },
+      { Username: "pasien", Password: "pasien123", Role: "Pasien", ID_Pasien_Linked: "PT-2501" }
+    ];
+
+    /* ── DATA NORMALIZATION UTILITY ── */
+    function normalizeArray(arr, type) {
+      if (!arr || !Array.isArray(arr)) return [];
+      return arr.map(item => {
+        if (!item || typeof item !== 'object') return item;
+        const normalized = {};
+        for (let key in item) {
+          if (item.hasOwnProperty(key)) {
+            const rawKey = key.trim().toLowerCase().replace(/[\s\._\-()&]/g, '');
+            let finalKey = key; // fallback to original key name
+
+            if (type === 'Pasien') {
+              if (rawKey === 'idpasien') finalKey = 'ID_Pasien';
+              else if (rawKey === 'nama' || rawKey === 'namalengkap') finalKey = 'Nama';
+              else if (rawKey === 'nik') finalKey = 'NIK';
+              else if (rawKey === 'jk' || rawKey === 'jeniskelamin') finalKey = 'JK';
+              else if (rawKey === 'goldarah' || rawKey === 'golongandarah') finalKey = 'Gol_Darah';
+              else if (rawKey === 'ttl' || rawKey === 'tempattanggallahir' || rawKey === 'tempat&tgllahir') finalKey = 'TTL';
+              else if (rawKey === 'alamat' || rawKey === 'alamatlengkap') finalKey = 'Alamat';
+              else if (rawKey === 'nowa' || rawKey === 'nohp' || rawKey === 'nomorwa' || rawKey === 'nomorhp') finalKey = 'No_WA';
+              else if (rawKey === 'pekerjaan') finalKey = 'Pekerjaan';
+              else if (rawKey === 'kontakdarurat' || rawKey === 'kontak') finalKey = 'Kontak_Darurat';
+            } else if (type === 'RekamMedis') {
+              if (rawKey === 'idrekam' || rawKey === 'idrekammedis') finalKey = 'ID_Rekam';
+              else if (rawKey === 'idpasien') finalKey = 'ID_Pasien';
+              else if (rawKey === 'tanggal' || rawKey === 'tgl') finalKey = 'Tanggal';
+              else if (rawKey === 'keluhan' || rawKey === 'keluhanutama') finalKey = 'Keluhan';
+              else if (rawKey === 'diagnosa' || rawKey === 'diagnosafisioterapi') finalKey = 'Diagnosa';
+              else if (rawKey === 'tindakan' || rawKey === 'tindakanterapifisik' || rawKey === 'tindakanterapi') finalKey = 'Tindakan';
+              else if (rawKey === 'catatanfisio' || rawKey === 'catatanfisioterapi' || rawKey === 'catatan' || rawKey === 'evaluasi') finalKey = 'Catatan_Fisio';
+              else if (rawKey === 'idfisioterapis' || rawKey === 'idfisio' || rawKey === 'fisioterapis') finalKey = 'ID_Fisioterapis';
+            } else if (type === 'Jadwal') {
+              if (rawKey === 'idjadwal') finalKey = 'ID_Jadwal';
+              else if (rawKey === 'idpasien') finalKey = 'ID_Pasien';
+              else if (rawKey === 'tanggalterapi' || rawKey === 'tglterapi' || rawKey === 'tanggal') finalKey = 'Tanggal_Terapi';
+              else if (rawKey === 'jam' || rawKey === 'jamsesi') finalKey = 'Jam';
+              else if (rawKey === 'status' || rawKey === 'statusterapi') finalKey = 'Status';
+            } else if (type === 'Users') {
+              if (rawKey === 'username' || rawKey === 'user') finalKey = 'Username';
+              else if (rawKey === 'password' || rawKey === 'pass' || rawKey === 'katasandi') finalKey = 'Password';
+              else if (rawKey === 'role' || rawKey === 'peran') finalKey = 'Role';
+              else if (rawKey === 'idpasienlinked' || rawKey === 'hubungkandenganpasien') finalKey = 'ID_Pasien_Linked';
+            }
+
+            normalized[finalKey] = item[key];
+          }
+        }
+        return normalized;
+      });
+    }
+
+    // Initialize arrays
+    let dbPasien = normalizeArray(JSON.parse(localStorage.getItem("dbPasien")) || [...defaultPasien], 'Pasien');
+    let dbRekamMedis = normalizeArray(JSON.parse(localStorage.getItem("dbRekamMedis")) || [...defaultRekamMedis], 'RekamMedis');
+    let dbJadwal = normalizeArray(JSON.parse(localStorage.getItem("dbJadwal")) || [...defaultJadwal], 'Jadwal');
+    let dbUsers = normalizeArray(JSON.parse(localStorage.getItem("dbUsers")) || [...defaultUsers], 'Users');
+
+    // Search query states
+    let searchAdminPasienQuery = "";
+    let searchAdminJadwalQuery = "";
+    let searchAdminRekamQuery = "";
+    let searchAdminUsersQuery = "";
+    let searchTerapisJadwalQuery = "";
+    let searchTerapisRekamQuery = "";
+
     const colors = ['#0d9488', '#3b82f6', '#6366f1', '#ec4899', '#f97316', '#10b981', '#06b6d4'];
-    const initials = name => name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+    const initials = name => name ? name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() : "PT";
 
-     const defaultPatients = [
-      { id:'PT-2501', name:'Siti Aminah', terapi:'Terapi Muskuloskeletal', terapis:'Ftr. Ahmad Fauzi', tanggal:'2025-06-09', jam:'08:00', status:'selesai', keluhan:'Nyeri sendi lutut kanan kronis pasca berjalan jauh' },
-      { id:'PT-2502', name:'Budi Pratama', terapi:'Terapi Neurologis', terapis:'Ftr. Budi Santoso', tanggal:'2025-06-09', jam:'08:30', status:'selesai', keluhan:'Latihan keseimbangan motorik pasca stroke iskemik ringan' },
-      { id:'PT-2503', name:'Megawati Sukma', terapi:'Terapi Pediatri', terapis:'Ftr. Sari Wahyuni', tanggal:'2025-06-09', jam:'09:00', status:'proses', keluhan:'Peningkatan gerak motorik kasar pada kelumpuhan otak ringan' },
-      { id:'PT-2504', name:'Hendra Jaya', terapi:'Terapi Olahraga', terapis:'Ftr. Hendra Wijaya', tanggal:'2025-06-09', jam:'09:30', status:'menunggu', keluhan:'Pemulihan nyeri ligamen kaki pasca cedera futsal' },
-      { id:'PT-2505', name:'Rina Herawati', terapi:'Terapi Geriatri', terapis:'Ftr. Ahmad Fauzi', tanggal:'2025-06-09', jam:'10:00', status:'menunggu', keluhan:'Pencegahan osteoporosis and latihan keseimbangan lansia' },
-      { id:'PT-2506', name:'Doni Setiabudi', terapi:'Terapi Kardiorespirasi', terapis:'Ftr. Budi Santoso', tanggal:'2025-06-09', jam:'10:30', status:'menunggu', keluhan:'Latihan kapasitas pernapasan dalam pasca asma bronkial' },
-      { id:'PT-2507', name:'Laila Maimunah', terapi:'Terapi Muskuloskeletal', terapis:'Ftr. Sari Wahyuni', tanggal:'2025-06-09', jam:'11:00', status:'selesai', keluhan:'Nyeri punggung bawah menjalar ke pinggang karena postur duduk salah' },
-      { id:'PT-2508', name:'Agus Rahardjo', terapi:'Terapi Neurologis', terapis:'Ftr. Hendra Wijaya', tanggal:'2025-06-09', jam:'11:30', status:'proses', keluhan:'Kelemahan saraf sensorik wajah / Bell\'s Palsy' },
-      { id:'PT-2509', name:'Rahmat Hidayatullah', terapi:'Terapi Pediatri', terapis:'Ftr. Ahmad Fauzi', tanggal:'2025-06-09', jam:'13:00', status:'selesai', keluhan:'Latihan berjalan untuk anak terlambat tumbuh kembang' },
-      { id:'PT-2510', name:'Diana Kartika', terapi:'Terapi Olahraga', terapis:'Ftr. Budi Santoso', tanggal:'2025-06-09', jam:'13:30', status:'menunggu', keluhan:'Cedera otot hamstring kaki kiri pasca lari maraton' },
-      { id:'PT-2511', name:'Eko Susanto', terapi:'Terapi Geriatri', terapis:'Ftr. Sari Wahyuni', tanggal:'2025-06-09', jam:'14:00', status:'proses', keluhan:'Kekakuan sendi bahu (frozen shoulder) pada lansia' },
-      { id:'PT-2512', name:'Sari Puspita', terapi:'Terapi Kardiorespirasi', terapis:'Ftr. Hendra Wijaya', tanggal:'2025-06-09', jam:'14:30', status:'selesai', keluhan:'Rehabilitasi kebugaran pasca operasi pemasangan ring jantung' },
-      { id:'PT-2513', name:'Fajar Gumilang', terapi:'Terapi Muskuloskeletal', terapis:'Ftr. Ahmad Fauzi', tanggal:'2025-06-09', jam:'15:00', status:'menunggu', keluhan:'Nyeri leher kaku menjalar ke lengan bawah kiri' },
-      { id:'PT-2514', name:'Gita Handayani', terapi:'Terapi Neurologis', terapis:'Ftr. Budi Santoso', tanggal:'2025-06-09', jam:'15:30', status:'selesai', keluhan:'Latihan koordinasi tangan pasca cedera saraf tepi lengan' },
-      { id:'PT-2515', name:'Hadi Kusuma', terapi:'Terapi Pediatri', terapis:'Ftr. Sari Wahyuni', tanggal:'2025-06-09', jam:'16:00', status:'proses', keluhan:'Terapi sensorik integrasi pada anak autisme ringan' },
-      { id:'PT-2516', name:'Ika Rahmawati', terapi:'Terapi Olahraga', terapis:'Ftr. Hendra Wijaya', tanggal:'2025-06-09', jam:'16:30', status:'selesai', keluhan:'Dislokasi sendi bahu kanan pasca tanding basket' },
-      { id:'PT-2517', name:'Joko Riyanto', terapi:'Terapi Geriatri', terapis:'Ftr. Ahmad Fauzi', tanggal:'2025-06-09', jam:'17:00', status:'menunggu', keluhan:'Pencegahan risiko jatuh lansia akibat vertigo berulang' },
-      { id:'PT-2518', name:'Kartika Chandra', terapi:'Terapi Kardiorespirasi', terapis:'Ftr. Budi Santoso', tanggal:'2025-06-09', jam:'17:30', status:'selesai', keluhan:'Terapi pengembangan rongga dada pasca pneumonia akut' }
-    ];
+    /* ── LOGIN TAB SWITCHER ── */
+    function switchLoginTab(tabName) {
+      const stafBtn = document.querySelector('.login-tab-btn[onclick*="staf"]');
+      const pasienBtn = document.querySelector('.login-tab-btn[onclick*="pasien"]');
+      const stafForm = document.getElementById("stafLoginForm");
+      const pasienForm = document.getElementById("pasienSearchForm");
 
-    const therapists = [
-      { name: "Ftr. Ahmad Fauzi", specialty: "Spesialis Muskuloskeletal & Olahraga", shift: "08:00 - 17:00", sessions: "142 Sesi", bio: "Ahli rehabilitasi pasca cedera ligamen lutut ACL, meniscus, dan osteoarthritis sendi.", icon: "🧑‍⚕️", color: "#0d9488", workload: 80 },
-      { name: "Ftr. Budi Santoso", specialty: "Spesialis Neurologis", shift: "08:00 - 15:00", sessions: "98 Sesi", bio: "Berpengalaman menangani terapi fungsional pasca stroke iskemik/hemoragik dan Parkinson.", icon: "👩‍⚕️", color: "#3b82f6", workload: 60 },
-      { name: "Ftr. Sari Wahyuni", specialty: "Spesialis Pediatri", shift: "09:00 - 16:00", sessions: "120 Sesi", bio: "Fokus pada terapi motorik kasar/halus anak terlambat tumbuh kembang dan Cerebral Palsy.", icon: "👩‍⚕️", color: "#6366f1", workload: 75 },
-      { name: "Ftr. Hendra Wijaya", specialty: "Spesialis Geriatri & Kardiorespirasi", shift: "10:00 - 18:00", sessions: "115 Sesi", bio: "Menangani latihan pernapasan jantung asma paru dan stabilitas keseimbangan lansia.", icon: "🧑‍⚕️", color: "#f97316", workload: 55 }
-    ];
+      if (tabName === 'staf') {
+        if (stafBtn) stafBtn.classList.add("active");
+        if (pasienBtn) pasienBtn.classList.remove("active");
+        if (stafForm) stafForm.style.display = "flex";
+        if (pasienForm) pasienForm.style.display = "none";
+      } else {
+        if (pasienBtn) pasienBtn.classList.add("active");
+        if (stafBtn) stafBtn.classList.remove("active");
+        if (stafForm) stafForm.style.display = "none";
+        if (pasienForm) pasienForm.style.display = "flex";
+      }
+    }
 
-    const therapyLayanans = [
-      { name: "Terapi Muskuloskeletal", duration: "45 Menit", price: "Rp 250.000", code: "TMS-01", description: "Perbaikan fungsi gerak sendi lutut, bahu, otot punggung bawah, dan cedera otot sendi kronis." },
-      { name: "Terapi Neurologis", duration: "60 Menit", price: "Rp 300.000", code: "TNE-02", description: "Fisioterapi pemulihan stroke saraf motorik, koordinasi gerak tubuh, dan Bell's Palsy wajah." },
-      { name: "Terapi Pediatri", duration: "45 Menit", price: "Rp 275.000", code: "TPE-03", description: "Fisioterapi tumbuh kembang anak, cerebral palsy, dan keterlambatan motorik balita." },
-      { name: "Terapi Olahraga", duration: "50 Menit", price: "Rp 280.000", code: "TOL-04", description: "Rehabilitasi robekan otot hamstring, pemulihan ACL lutut, meniscus, serta kebugaran atlet." },
-      { name: "Terapi Geriatri", duration: "40 Menit", price: "Rp 220.000", code: "TGE-05", description: "Pelatihan kekuatan gerak fisik lansia agar terhindar dari resiko jatuh dan melatih kekuatan otot kaki." },
-      { name: "Terapi Kardiorespirasi", duration: "45 Menit", price: "Rp 290.000", code: "TKA-06", description: "Melatih kapasitas fungsi pernapasan paru dan jantung pasca serangan asma berat atau pneumonia." }
-    ];
+    /* ── AUTHENTICATION ENGINE ── */
+    function checkLoginStatus() {
+      const isLoggedIn = sessionStorage.getItem("isLoggedIn");
+      const role = sessionStorage.getItem("role");
+      const linkedId = sessionStorage.getItem("idPasienLinked");
 
-    const statusLabels = { selesai:'Selesai', proses:'Proses', menunggu:'Menunggu', batal:'Batal' };
+      if (isLoggedIn === "true") {
+        document.body.classList.remove("not-logged-in");
+        
+        // Populate profile card
+        const profileUser = document.getElementById("profileUser");
+        const profileRole = document.getElementById("profileRole");
+        if(profileUser) profileUser.innerText = sessionStorage.getItem("username") || linkedId || "User";
+        if(profileRole) profileRole.innerText = role || "Pengunjung";
 
-    let allPatients = [...defaultPatients];
-    let filteredPatients = [...defaultPatients];
-    const itemsPerPage = 6;
-    let currentPage = 1;
+        // Populate header profile info
+        const headerAvatar = document.getElementById("headerAvatar");
+        const headerTitle = document.getElementById("headerTitle");
+        const headerSubtitle = document.getElementById("headerSubtitle");
+        const userVal = sessionStorage.getItem("username") || linkedId || "User";
+        if(headerAvatar) headerAvatar.innerText = initials(userVal);
+        if(headerTitle) headerTitle.innerText = userVal;
+        if(headerSubtitle) headerSubtitle.innerText = role + " · Klinik Citra Medika";
 
-    let searchQuery = "";
-    let statusFilter = "Semua";
-    let therapistFilter = "";
+        // Display components based on role
+        document.querySelectorAll('.role-only-admin').forEach(el => {
+          el.style.display = (role === "Admin") ? "" : "none";
+        });
+        document.querySelectorAll('.role-only-terapis').forEach(el => {
+          el.style.display = (role === "Terapis") ? "" : "none";
+        });
+        document.querySelectorAll('.role-only-pasien').forEach(el => {
+          el.style.display = (role === "Pasien") ? "" : "none";
+        });
 
-    /* ── INIT ON LOAD ── */
+        // Set active view if not already defined
+        const activeView = document.querySelector('.page-view.active');
+        if (!activeView || activeView.style.display === "none") {
+          if (role === "Admin") {
+            showPageView("admin-dashboard");
+          } else if (role === "Terapis") {
+            showPageView("terapis-dashboard");
+          } else if (role === "Pasien") {
+            showPageView("pasien-portal");
+          }
+        }
+
+        // Trigger updates on data loaded
+        updateAllViews();
+      } else {
+        document.body.classList.add("not-logged-in");
+      }
+    }
+
+    function handleLogin() {
+      const u = document.getElementById("loginUsername").value.trim();
+      const p = document.getElementById("loginPassword").value;
+      const errEl = document.getElementById("loginError");
+
+      const user = dbUsers.find(x => x.Username.toLowerCase() === u.toLowerCase() && x.Password === p);
+      if (user) {
+        sessionStorage.setItem("isLoggedIn", "true");
+        sessionStorage.setItem("role", user.Role);
+        sessionStorage.setItem("username", user.Username);
+        if (user.Role === "Pasien") {
+          sessionStorage.setItem("idPasienLinked", user.ID_Pasien_Linked || "");
+        } else {
+          sessionStorage.removeItem("idPasienLinked");
+        }
+        if(errEl) errEl.style.display = "none";
+        
+        // Reset form
+        document.getElementById("loginUsername").value = "";
+        document.getElementById("loginPassword").value = "";
+
+        checkLoginStatus();
+        showToast("🔑 Login Staf Berhasil! Selamat Datang.");
+      } else {
+        if(errEl) errEl.style.display = "block";
+        document.getElementById("loginPassword").value = "";
+      }
+    }
+
+    function handlePatientSearch() {
+      const idPasien = document.getElementById("searchPatientId").value.trim().toUpperCase();
+      const errEl = document.getElementById("loginError"); // Use standard login error or check for patientPortalError
+
+      if (!idPasien) {
+        showToast("⚠️ Mohon masukkan ID Pasien yang valid.");
+        return;
+      }
+
+      const p = dbPasien.find(x => {
+        const rawId = x && (x.ID_Pasien || x['ID Pasien'] || x.id_pasien || '');
+        return rawId.toString().trim().toUpperCase() === idPasien;
+      });
+      if (p) {
+        sessionStorage.setItem("isLoggedIn", "true");
+        sessionStorage.setItem("role", "Pasien");
+        sessionStorage.setItem("idPasienLinked", p.ID_Pasien || idPasien);
+        sessionStorage.setItem("username", p.Nama || "Pasien");
+        if(errEl) errEl.style.display = "none";
+        
+        document.getElementById("searchPatientId").value = "";
+
+        checkLoginStatus();
+        showToast("📋 Portal Pasien Terbuka!");
+      } else {
+        showToast("⚠️ ID Pasien tidak ditemukan!");
+      }
+    }
+
+    function quickLogin(role) {
+      const roleLower = role.toLowerCase();
+      if (roleLower === 'admin') {
+        switchLoginTab('staf');
+        document.getElementById("loginUsername").value = "admin";
+        document.getElementById("loginPassword").value = "admin123";
+        setTimeout(handleLogin, 200);
+      } else if (roleLower === 'terapis') {
+        switchLoginTab('staf');
+        document.getElementById("loginUsername").value = "terapis";
+        document.getElementById("loginPassword").value = "terapis123";
+        setTimeout(handleLogin, 200);
+      } else if (roleLower === 'pasien') {
+        switchLoginTab('pasien');
+        document.getElementById("searchPatientId").value = "PT-2501";
+        setTimeout(handlePatientSearch, 200);
+      }
+    }
+
+    function quickPatientSearch(id) {
+      switchLoginTab('pasien');
+      document.getElementById("searchPatientId").value = id;
+      setTimeout(handlePatientSearch, 200);
+    }
+
+    function handleLogout() {
+      sessionStorage.removeItem("isLoggedIn");
+      sessionStorage.removeItem("role");
+      sessionStorage.removeItem("username");
+      sessionStorage.removeItem("idPasienLinked");
+      
+      // Clean active views
+      document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
+      
+      checkLoginStatus();
+      showToast("🔒 Anda telah keluar dari sistem.");
+    }
+
+    function goToDefaultRolePage(role) {
+      if (role === "Admin") showPageView("admin-dashboard");
+      else if (role === "Terapis") showPageView("terapis-dashboard");
+      else if (role === "Pasien") showPageView("pasien-portal");
+    }
+
+    /* ── INITIAL WINDOW LOADER ── */
     window.onload = function() {
-      // Set Theme
       const savedTheme = localStorage.getItem("theme") || "light";
       document.documentElement.setAttribute("data-theme", savedTheme);
-      
-      // Load Settings Input
-      const scriptInput = document.getElementById("cfgAppsScriptUrl");
-      if(scriptInput) scriptInput.value = APPS_SCRIPT_URL;
 
-      // Welcome Text by Time
-      const hours = new Date().getHours();
-      let greeting = "Selamat Pagi";
-      if (hours >= 12 && hours < 15) greeting = "Selamat Siang";
-      else if (hours >= 15 && hours < 18) greeting = "Selamat Sore";
-      else if (hours >= 18 || hours < 5) greeting = "Selamat Malam";
-      document.getElementById("welcomeText").innerText = `${greeting}, Admin 👋`;
-
-      fetchPatientsFromSheets();
-      insertActivities();
+      checkLoginStatus();
+      syncDatabase();
     };
 
-    /* ── CORE NAVIGATOR ── */
+    /* ── NAVIGATION SYSTEMS ── */
     function showPageView(viewName) {
-      document.querySelectorAll('.page-view').forEach(view => {
-        view.classList.remove('active');
-      });
-      document.querySelectorAll('aside .sidebar-item').forEach(item => {
-        item.classList.remove('active');
-      });
+      document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
+      document.querySelectorAll('aside .sidebar-item').forEach(item => item.classList.remove('active'));
 
       const activeView = document.getElementById(viewName + 'View');
-      if(activeView) activeView.classList.add('active');
+      if (activeView) activeView.classList.add('active');
 
       const activeSidebar = document.getElementById('side-' + viewName);
-      if(activeSidebar) activeSidebar.classList.add('active');
+      if (activeSidebar) activeSidebar.classList.add('active');
 
-      // Scroll to top
       document.querySelector('main').scrollTop = 0;
     }
 
-    /* ── THEME CONTROLLER ── */
     function toggleTheme() {
       const currentTheme = document.documentElement.getAttribute("data-theme");
       const nextTheme = currentTheme === "dark" ? "light" : "dark";
@@ -2400,516 +3340,760 @@
       showToast("🌓 Mode layar berhasil diubah!");
     }
 
-    /* ── GOOGLE SHEETS SINKRONISASI (READ API) ── */
-    async function fetchPatientsFromSheets() {
-      const syncDot = document.getElementById("syncDot");
-      const syncText = document.getElementById("syncText");
-      const syncTime = document.getElementById("syncTime");
-      
-      if (!syncDot || !syncText) return;
-
-      syncDot.className = "sync-dot loading";
-      syncText.innerText = "Membaca data terbaru dari Google Sheets...";
-
-      const isUrlValid = APPS_SCRIPT_URL && 
-                         APPS_SCRIPT_URL.startsWith("https://") && 
-                         APPS_SCRIPT_URL.indexOf("exec") !== -1;
-
-      if (!isUrlValid) {
-        syncDot.className = "sync-dot offline";
-        syncText.innerText = "Koneksi Offline (Gunakan data simulasi lokal)";
-        syncTime.innerText = "";
+    /* ── DATABASE SINKRONISASI (REST API & LOCAL STORAGE FALLBACK) ── */
+    async function syncDatabase() {
+      if (!APPS_SCRIPT_URL) {
+        console.warn("REST API URL not configured. Operating in local storage mode.");
         updateAllViews();
         return;
       }
-
+      
+      showToast("📥 Menyinkronkan database dengan Google Sheets...");
       try {
-        const response = await fetch(APPS_SCRIPT_URL, { method: "GET" });
-        if (!response.ok) throw new Error("Koneksi gagal");
-        
+        const response = await fetch(APPS_SCRIPT_URL + "?action=getAllData");
+        if (!response.ok) throw new Error("Network response was not ok");
         const data = await response.json();
         
-        if (Array.isArray(data)) {
-          const uniquePatientsMap = new Map();
-          
-          // Gabungkan data simulasi dengan database nyata dari Google Sheets
-          defaultPatients.forEach(p => uniquePatientsMap.set(p.id, p));
-          data.forEach(p => {
-            if(p.id) {
-              uniquePatientsMap.set(p.id, {
-                id: p.id,
-                name: p.name || "",
-                terapi: p.terapi || "Terapi Muskuloskeletal",
-                terapis: p.terapis || "Ftr. Al Subur",
-                tanggal: p.tanggal || "2025-06-09",
-                jam: p.jam || "08:00",
-                status: p.status ? p.status.toLowerCase() : "menunggu",
-                keluhan: p.keluhan || "Keluhan nyeri fungsional motorik"
-              });
-            }
-          });
+        if (data.Pasien && data.Pasien.length > 0) dbPasien = normalizeArray(data.Pasien, 'Pasien');
+        if (data.RekamMedis && data.RekamMedis.length > 0) dbRekamMedis = normalizeArray(data.RekamMedis, 'RekamMedis');
+        if (data.Jadwal && data.Jadwal.length > 0) dbJadwal = normalizeArray(data.Jadwal, 'Jadwal');
+        if (data.Users && data.Users.length > 0) dbUsers = normalizeArray(data.Users, 'Users');
 
-          allPatients = Array.from(uniquePatientsMap.values());
-          syncDot.className = "sync-dot online";
-          syncText.innerText = "Database Terhubung & Sinkron";
-          syncTime.innerText = `· Terakhir sinkron: ${new Date().toLocaleTimeString('id-ID')} WIB`;
-          showToast("🔄 Sinkronisasi cloud berhasil!");
-        }
-      } catch (error) {
-        console.error("Fetch error:", error);
-        syncDot.className = "sync-dot offline";
-        syncText.innerText = "Koneksi Bermasalah (Gunakan data simulasi)";
-        syncTime.innerText = "";
+        saveDatabaseLocally();
+        showToast("✅ Sinkronisasi database berhasil!");
+        updateAllViews();
+      } catch (err) {
+        console.error("Sync error:", err);
+        showToast("⚠️ Gagal sinkronisasi data dari Google Sheets. Menggunakan data lokal.");
+        updateAllViews();
       }
+    }
 
-      updateAllViews();
+    function saveDatabaseLocally() {
+      localStorage.setItem("dbPasien", JSON.stringify(dbPasien));
+      localStorage.setItem("dbRekamMedis", JSON.stringify(dbRekamMedis));
+      localStorage.setItem("dbJadwal", JSON.stringify(dbJadwal));
+      localStorage.setItem("dbUsers", JSON.stringify(dbUsers));
+    }
+
+    async function postToSheets(sheetName, rowData) {
+      if (!APPS_SCRIPT_URL) {
+        console.warn("REST API URL not configured. Data saved locally only.");
+        return;
+      }
+      try {
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "upsert",
+            sheet: sheetName,
+            data: rowData
+          })
+        });
+        if (!response.ok) throw new Error("HTTP error " + response.status);
+        console.log("Successfully posted to Sheets:", sheetName);
+      } catch (err) {
+        console.error("Sheets write error:", err);
+        showToast("⚠️ Gagal menyimpan ke Google Sheets, data hanya tersimpan secara lokal.");
+      }
+    }
+
+    async function deleteFromSheets(sheetName, keyObject) {
+      if (!APPS_SCRIPT_URL) {
+        console.warn("REST API URL not configured. Data deleted locally only.");
+        return;
+      }
+      try {
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "delete",
+            sheet: sheetName,
+            key: keyObject
+          })
+        });
+        if (!response.ok) throw new Error("HTTP error " + response.status);
+        console.log("Successfully deleted from Sheets:", sheetName);
+      } catch (err) {
+        console.error("Sheets delete error:", err);
+        showToast("⚠️ Gagal menghapus di Google Sheets, perubahan hanya tersimpan secara lokal.");
+      }
+    }
+
+
+    /* ── FILTER & SEARCH CONTROLLERS ── */
+    function filterAdminPasien(val) {
+      searchAdminPasienQuery = val.toLowerCase().trim();
+      renderAdminPasien();
+    }
+    function filterAdminJadwal(val) {
+      searchAdminJadwalQuery = val.toLowerCase().trim();
+      renderAdminJadwal();
+    }
+    function filterAdminRekam(val) {
+      searchAdminRekamQuery = val.toLowerCase().trim();
+      renderAdminRekam();
+    }
+    function filterAdminUsers(val) {
+      searchAdminUsersQuery = val.toLowerCase().trim();
+      renderAdminUsers();
+    }
+    function filterTerapisJadwal(val) {
+      searchTerapisJadwalQuery = val.toLowerCase().trim();
+      renderTerapisDashboard();
+    }
+    function filterTerapisRekam(val) {
+      searchTerapisRekamQuery = val.toLowerCase().trim();
+      renderTerapisRekam();
     }
 
     /* ── RENDERING DATA VIEWS ── */
     function updateAllViews() {
-      applyTableFilters();
-      updateDashboardStats();
-      renderSubpagesData();
-    }
+      const role = sessionStorage.getItem("role");
+      const idPasienLinked = sessionStorage.getItem("idPasienLinked");
 
-    function applyTableFilters() {
-      let result = [...allPatients];
-
-      if (statusFilter !== 'Semua') {
-        const map = { Menunggu:'menunggu', Proses:'proses', Selesai:'selesai' };
-        result = result.filter(p => p.status === map[statusFilter]);
+      if (role === "Admin") {
+        renderAdminDashboard();
+        renderAdminPasien();
+        renderAdminJadwal();
+        renderAdminRekam();
+        renderAdminUsers();
+      } else if (role === "Terapis") {
+        renderTerapisDashboard();
+        renderTerapisRekam();
+      } else if (role === "Pasien" && idPasienLinked) {
+        loadPatientPortalData(idPasienLinked);
       }
-
-      if (therapistFilter !== "") {
-        result = result.filter(p => p.terapis === therapistFilter);
-      }
-
-      if (searchQuery !== "") {
-        result = result.filter(p => p.name.toLowerCase().includes(searchQuery) || p.id.toLowerCase().includes(searchQuery));
-      }
-
-      filteredPatients = result;
-      currentPage = 1;
-      renderPatientTable();
     }
 
-    function renderPatientTable() {
-      const tbody = document.getElementById('tableBody');
-      if(!tbody) return;
+    /* ── ADMIN VIEWS RENDERING ── */
+    function renderAdminDashboard() {
+      // Stats
+      const statP = document.getElementById("statAdminTotalPasien");
+      const statJ = document.getElementById("statAdminTotalJadwal");
+      const statM = document.getElementById("statAdminSesiMenunggu");
+      const statS = document.getElementById("statAdminSesiSelesai");
 
-      const totalItems = filteredPatients.length;
-      const totalPages = Math.ceil(totalItems / itemsPerPage) || 1;
+      if(statP) statP.innerText = dbPasien.length;
+      if(statJ) statJ.innerText = dbJadwal.length;
+      if(statM) statM.innerText = dbJadwal.filter(x => x && x.Status === "menunggu").length;
+      if(statS) statS.innerText = dbJadwal.filter(x => x && x.Status === "selesai").length;
 
-      if (currentPage > totalPages) currentPage = totalPages;
+      // Dashboard Schedules Table
+      const tbody = document.getElementById("adminDashboardJadwalList");
+      if (!tbody) return;
 
-      const startIndex = (currentPage - 1) * itemsPerPage;
-      const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
-      const slicedData = filteredPatients.slice(startIndex, endIndex);
-
-      tbody.innerHTML = slicedData.map((p, i) => {
-        const color = colors[i % colors.length];
-        return `
-          <tr>
-            <td>
-              <div class="patient-row-info">
-                <div class="patient-circle-avatar" style="background:${color}18; color:${color}">${initials(p.name)}</div>
-                <div>
-                  <div class="patient-text-name">${p.name}</div>
-                  <div class="patient-text-id">${p.id}</div>
-                </div>
-              </div>
-            </td>
-            <td>${p.terapi}</td>
-            <td><strong>${p.terapis}</strong></td>
-            <td>${p.tanggal}</td>
-            <td><strong>${p.jam}</strong></td>
-            <td><span class="status-chip ${p.status}">${statusLabels[p.status]}</span></td>
-            <td><button class="action-badge-btn" onclick="openPatientDetailModal('${p.id}')">Rekam Medis</button></td>
-          </tr>
-        `;
-      }).join('');
-
-      const infoSpan = document.getElementById('paginationInfo');
-      if (infoSpan) {
-        infoSpan.textContent = totalItems === 0 ? "Menampilkan 0–0 dari 0 pasien" : `Menampilkan ${startIndex + 1}–${endIndex} dari ${totalItems} pasien`;
-      }
-
-      renderPaginationControls(totalPages);
-    }
-
-    function renderPaginationControls(totalPages) {
-      const container = document.getElementById('paginationBtns');
-      if(!container) return;
-
-      let btnsHTML = `<button class="pagination-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})">‹</button>`;
-
-      for (let i = 1; i <= totalPages; i++) {
-        btnsHTML += `<button class="pagination-btn ${currentPage === i ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
-      }
-
-      btnsHTML += `<button class="pagination-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="changePage(${currentPage + 1})">›</button>`;
-      container.innerHTML = btnsHTML;
-    }
-
-    function changePage(pageNumber) {
-      currentPage = pageNumber;
-      renderPatientTable();
-    }
-
-    function handleSearch(val) {
-      searchQuery = val.toLowerCase().trim();
-      applyTableFilters();
-    }
-
-    function setFilterTab(btn, label) {
-      document.querySelectorAll('.pill-tab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      statusFilter = label;
-      applyTableFilters();
-    }
-
-    function handleTherapistFilter(name) {
-      therapistFilter = name;
-      applyTableFilters();
-    }
-
-    /* ── STATS & SUBPAGES RENDER ── */
-    function updateDashboardStats() {
-      const totalPatients = allPatients.length;
-      const waitingPatients = allPatients.filter(p => p.status === 'menunggu').length;
-      const donePatients = allPatients.filter(p => p.status === 'selesai').length;
-
-      document.getElementById("statsTotal").innerText = totalPatients;
-      document.getElementById("statsQueue").innerText = waitingPatients;
-      document.getElementById("statsDone").innerText = donePatients;
-
-      const queueTrend = document.getElementById("statsQueueTrend");
-      if(queueTrend) {
-        queueTrend.innerText = waitingPatients > 5 ? "↑ Padat" : "Normal";
-        queueTrend.className = waitingPatients > 5 ? "stat-card-trend down" : "stat-card-trend up";
-      }
-
-      // Sidebar badges
-      document.getElementById("pendingRegisterCount").innerText = waitingPatients;
-      document.getElementById("totalPatientsCount").innerText = totalPatients;
-      document.getElementById("headerQueueBadge").innerText = waitingPatients;
-    }
-
-    function renderSubpagesData() {
-      // 1. Pendaftaran Page
-      const pendaftaranList = document.getElementById("pendaftaranList");
-      if(pendaftaranList) {
-        const queueList = allPatients.filter(p => p.status === 'menunggu' || p.status === 'proses');
-        pendaftaranList.innerHTML = queueList.length === 0 ? 
-          `<tr><td colspan="6" style="text-align:center; color:var(--text-light)">Tidak ada antrian aktif hari ini</td></tr>` : 
-          queueList.map(p => `
+      const sortedSchedules = [...dbJadwal]
+        .filter(x => x && x.ID_Jadwal)
+        .sort((a,b) => b.ID_Jadwal.localeCompare(a.ID_Jadwal))
+        .slice(0, 5);
+      tbody.innerHTML = sortedSchedules.length === 0 ? 
+        `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Tidak ada jadwal sesi</td></tr>` : 
+        sortedSchedules.map(j => {
+          const p = dbPasien.find(x => x && x.ID_Pasien === j.ID_Pasien) || { Nama: "Tidak Dikenal" };
+          return `
             <tr>
-              <td><strong>${p.id}</strong></td>
-              <td style="font-weight:700;">${p.name}</td>
-              <td>${p.terapi}</td>
-              <td>${p.terapis}</td>
-              <td>${p.tanggal} (Jam ${p.jam})</td>
-              <td><span class="status-chip ${p.status}">${statusLabels[p.status]}</span></td>
+              <td><strong>${j.ID_Jadwal}</strong></td>
+              <td style="font-weight:700;">${p.Nama}</td>
+              <td>${j.Tanggal_Terapi}</td>
+              <td><strong>${j.Jam}</strong></td>
+              <td><span class="status-chip ${j.Status}">${(j.Status || '').toUpperCase()}</span></td>
+            </tr>
+          `;
+        }).join('');
+
+      // Activities
+      const actList = document.getElementById("adminActivityList");
+      if (actList) {
+        actList.innerHTML = `
+          <div class="activity-item">
+            <div class="activity-circle" style="background:var(--success-pale); color:var(--success);"><iconify-icon icon="lucide:user-plus"></iconify-icon></div>
+            <div class="activity-body">
+              <div class="activity-text">Pasien terdaftar terakhir: <strong>${dbPasien[dbPasien.length - 1]?.Nama || "-"}</strong></div>
+              <div class="activity-time">Live Sync</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-circle" style="background:var(--primary-pale); color:var(--primary);"><iconify-icon icon="lucide:calendar-check"></iconify-icon></div>
+            <div class="activity-body">
+              <div class="activity-text">Total <strong>${dbJadwal.filter(x=>x.Status==='selesai').length} sesi terapi</strong> diselesaikan.</div>
+              <div class="activity-time">Live Sync</div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderAdminPasien() {
+      const tbody = document.getElementById("adminPasienTableBody");
+      if (!tbody) return;
+
+      const filtered = dbPasien.filter(p => {
+        if (!p) return false;
+        const nama = p.Nama || "";
+        const idPasien = p.ID_Pasien || "";
+        const nik = p.NIK || "";
+        return nama.toLowerCase().includes(searchAdminPasienQuery) ||
+               idPasien.toLowerCase().includes(searchAdminPasienQuery) ||
+               nik.toLowerCase().includes(searchAdminPasienQuery);
+      });
+
+      tbody.innerHTML = filtered.length === 0 ? 
+        `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Tidak ada data pasien yang cocok</td></tr>` : 
+        filtered.map((p, idx) => {
+          const color = colors[idx % colors.length];
+          return `
+            <tr>
+              <td>
+                <div class="patient-row-info">
+                  <div class="patient-circle-avatar" style="background:${color}18; color:${color}">${initials(p.Nama)}</div>
+                  <div>
+                    <div class="patient-text-name">${p.Nama}</div>
+                    <div class="patient-text-id">${p.ID_Pasien}</div>
+                  </div>
+                </div>
+              </td>
+              <td>${p.NIK}</td>
+              <td>${p.JK} / <span style="font-weight:800; color:var(--primary);">${p.Gol_Darah || "-"}</span></td>
+              <td>${p.TTL || "-"}</td>
+              <td><strong>${p.No_WA}</strong></td>
+              <td><span style="font-size:12px; color:var(--text-muted);">${p.Kontak_Darurat || "-"}</span></td>
+              <td style="text-align: right;">
+                <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                  <button class="btn btn-outline" style="padding: 6px 12px; font-size: 11px;" onclick="openPatientDetail('${p.ID_Pasien}')">
+                    <iconify-icon icon="lucide:activity"></iconify-icon> Kartu Medis
+                  </button>
+                  <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 11px; color: var(--error); border-color: rgba(239, 68, 68, 0.2);" onclick="deletePasien('${p.ID_Pasien}')">
+                    <iconify-icon icon="lucide:trash"></iconify-icon> Hapus
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+    }
+
+    function renderAdminJadwal() {
+      const tbody = document.getElementById("adminJadwalTableBody");
+      if (!tbody) return;
+
+      const filtered = dbJadwal.filter(j => {
+        if (!j) return false;
+        const p = dbPasien.find(x => x && x.ID_Pasien === j.ID_Pasien) || { Nama: "" };
+        const idJadwal = j.ID_Jadwal || "";
+        const idPasien = j.ID_Pasien || "";
+        const nama = p.Nama || "";
+        const status = j.Status || "";
+        return idJadwal.toLowerCase().includes(searchAdminJadwalQuery) ||
+               idPasien.toLowerCase().includes(searchAdminJadwalQuery) ||
+               nama.toLowerCase().includes(searchAdminJadwalQuery) ||
+               status.toLowerCase().includes(searchAdminJadwalQuery);
+      });
+
+      tbody.innerHTML = filtered.length === 0 ? 
+        `<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Tidak ada data jadwal yang cocok</td></tr>` : 
+        filtered.map(j => {
+          const p = dbPasien.find(x => x.ID_Pasien === j.ID_Pasien) || { Nama: "Tidak Terdaftar" };
+          return `
+            <tr>
+              <td><strong>${j.ID_Jadwal}</strong></td>
+              <td>
+                <div style="font-weight:700;">${p.Nama}</div>
+                <div style="font-size:11px; color:var(--text-muted);">${j.ID_Pasien}</div>
+              </td>
+              <td>${j.Tanggal_Terapi}</td>
+              <td><strong>${j.Jam}</strong></td>
+              <td><span class="status-chip ${j.Status}">${j.Status.toUpperCase()}</span></td>
+              <td style="text-align: right;">
+                <div style="display: flex; gap: 8px; align-items: center; justify-content: flex-end;">
+                  <select style="padding:4px 8px; font-size:12px; border-radius:4px; border:1px solid var(--border-color);" onchange="updateJadwalStatus('${j.ID_Jadwal}', this.value)">
+                    <option value="menunggu" ${j.Status==='menunggu'?'selected':''}>Menunggu</option>
+                    <option value="proses" ${j.Status==='proses'?'selected':''}>Proses</option>
+                    <option value="selesai" ${j.Status==='selesai'?'selected':''}>Selesai</option>
+                    <option value="batal" ${j.Status==='batal'?'selected':''}>Batal</option>
+                  </select>
+                  <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 11px; color: var(--error); border-color: rgba(239, 68, 68, 0.2);" onclick="deleteJadwal('${j.ID_Jadwal}')">
+                    <iconify-icon icon="lucide:trash"></iconify-icon> Hapus
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+    }
+
+    function renderAdminRekam() {
+      const tbody = document.getElementById("adminRekamTableBody");
+      if (!tbody) return;
+
+      const filtered = dbRekamMedis.filter(rm => {
+        if (!rm) return false;
+        const p = dbPasien.find(x => x && x.ID_Pasien === rm.ID_Pasien) || { Nama: "" };
+        const idRekam = rm.ID_Rekam || "";
+        const idPasien = rm.ID_Pasien || "";
+        const nama = p.Nama || "";
+        const diagnosa = rm.Diagnosa || "";
+        const idFisio = rm.ID_Fisioterapis || "";
+        return idRekam.toLowerCase().includes(searchAdminRekamQuery) ||
+               idPasien.toLowerCase().includes(searchAdminRekamQuery) ||
+               nama.toLowerCase().includes(searchAdminRekamQuery) ||
+               diagnosa.toLowerCase().includes(searchAdminRekamQuery) ||
+               idFisio.toLowerCase().includes(searchAdminRekamQuery);
+      });
+
+      tbody.innerHTML = filtered.length === 0 ? 
+        `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Tidak ada data rekam medis yang cocok</td></tr>` : 
+        filtered.map(rm => {
+          const p = dbPasien.find(x => x.ID_Pasien === rm.ID_Pasien) || { Nama: "Tidak Terdaftar" };
+          return `
+            <tr>
+              <td><strong>${rm.ID_Rekam}</strong></td>
+              <td>
+                <div style="font-weight:700;">${p.Nama}</div>
+                <div style="font-size:11px; color:var(--text-muted);">${rm.ID_Pasien}</div>
+              </td>
+              <td>${rm.Tanggal}</td>
+              <td>
+                <div style="font-weight:700; color:var(--error);">${rm.Diagnosa}</div>
+                <div style="font-size:12px; color:var(--text-muted);">${rm.Tindakan}</div>
+              </td>
+              <td><span style="font-size:12px; line-height:1.4;">${rm.Catatan_Fisio}</span></td>
+              <td><strong>${rm.ID_Fisioterapis}</strong></td>
+              <td style="text-align: right;">
+                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 11px; color: var(--error); border-color: rgba(239, 68, 68, 0.2);" onclick="deleteRekamMedis('${rm.ID_Rekam}')">
+                  <iconify-icon icon="lucide:trash"></iconify-icon> Hapus
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+    }
+
+    function renderAdminUsers() {
+      const tbody = document.getElementById("adminUsersTableBody");
+      if (!tbody) return;
+
+      const filtered = dbUsers.filter(u => {
+        if (!u) return false;
+        const username = u.Username || "";
+        const role = u.Role || "";
+        const linked = u.ID_Pasien_Linked || "";
+        return username.toLowerCase().includes(searchAdminUsersQuery) ||
+               role.toLowerCase().includes(searchAdminUsersQuery) ||
+               linked.toLowerCase().includes(searchAdminUsersQuery);
+      });
+
+      tbody.innerHTML = filtered.length === 0 ? 
+        `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Tidak ada data users yang cocok</td></tr>` : 
+        filtered.map(u => `
+          <tr>
+            <td><strong>${u.Username}</strong></td>
+            <td><code>••••••••</code> <span style="font-size:10px; color:var(--text-muted);">(${u.Password})</span></td>
+            <td><span class="status-chip ${u.Role==='Admin'?'selesai':u.Role==='Terapis'?'proses':'menunggu'}">${u.Role}</span></td>
+            <td><strong>${u.ID_Pasien_Linked || "-"}</strong></td>
+            <td style="text-align: right;">
+              ${u.Username !== 'admin' ? `
+                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 11px; color: var(--error); border-color: rgba(239, 68, 68, 0.2);" onclick="deleteUser('${u.Username}')">
+                  <iconify-icon icon="lucide:trash"></iconify-icon> Hapus
+                </button>
+              ` : ''}
+            </td>
+          </tr>
+        `).join('');
+    }
+
+    function updateJadwalStatus(idJadwal, nextStatus) {
+      const index = dbJadwal.findIndex(x => x.ID_Jadwal === idJadwal);
+      if (index !== -1) {
+        dbJadwal[index].Status = nextStatus;
+        saveDatabaseLocally();
+        postToSheets("Jadwal", dbJadwal[index]);
+        showToast("✅ Status Jadwal Berhasil Diperbarui!");
+        updateAllViews();
+      }
+    }
+
+    /* ── DETAILED MEDICAL CARD POPULATION ── */
+    function openPatientDetail(idPasien) {
+      if (!idPasien) return;
+      const p = dbPasien.find(x => {
+        const rawId = x && (x.ID_Pasien || x['ID Pasien'] || x.id_pasien || '');
+        return rawId.toString().trim().toUpperCase() === idPasien.toUpperCase();
+      });
+      if (!p) {
+        showToast("⚠️ Data pasien tidak ditemukan!");
+        return;
+      }
+
+      const modalContent = document.getElementById("patientDetailContent");
+      if (!modalContent) return;
+
+      const mySchedules = dbJadwal.filter(x => {
+        const rawId = x && (x.ID_Pasien || x['ID Pasien'] || x.id_pasien || '');
+        return rawId.toString().trim().toUpperCase() === idPasien.toUpperCase();
+      });
+      const myRecords = dbRekamMedis.filter(x => {
+        const rawId = x && (x.ID_Pasien || x['ID Pasien'] || x.id_pasien || '');
+        return rawId.toString().trim().toUpperCase() === idPasien.toUpperCase();
+      });
+
+      const schedRows = mySchedules.length === 0 ? 
+        `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:10px;">Belum ada jadwal sesi</td></tr>` : 
+        mySchedules.map(j => `
+          <tr>
+            <td><strong>${j.ID_Jadwal}</strong></td>
+            <td>${j.Tanggal_Terapi}</td>
+            <td><strong>${j.Jam}</strong></td>
+            <td><span class="status-chip ${j.Status}">${j.Status.toUpperCase()}</span></td>
+          </tr>
+        `).join('');
+
+      const recordRows = myRecords.length === 0 ? 
+        `<div style="text-align:center; color:var(--text-muted); padding:20px;">Belum ada catatan rekam medis</div>` : 
+        myRecords.map(rm => `
+          <div style="border-left: 4px solid var(--primary); background: var(--bg-main); padding: 16px; border-radius: var(--radius-md); margin-bottom: 12px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:12px;">
+              <span style="font-weight:700; color:var(--primary);">${rm.ID_Rekam}</span>
+              <span style="color:var(--text-muted);">${rm.Tanggal} &middot; <strong>Fisio: ${rm.ID_Fisioterapis}</strong></span>
+            </div>
+            <div style="font-weight:700; font-size:14px; margin-bottom:6px; color:var(--error);">${rm.Diagnosa}</div>
+            <div style="font-size:13px; margin-bottom:4px;"><strong>Keluhan:</strong> ${rm.Keluhan}</div>
+            <div style="font-size:13px; margin-bottom:4px;"><strong>Tindakan:</strong> ${rm.Tindakan}</div>
+            ${rm.Catatan_Fisio ? `<div style="font-size:12px; color:var(--text-muted); border-top:1px dashed var(--border-color); padding-top:6px; margin-top:6px;"><em>Catatan: ${rm.Catatan_Fisio}</em></div>` : ''}
+          </div>
+        `).join('');
+
+      modalContent.innerHTML = `
+        <div class="med-card-body" style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 24px;">
+          <div class="med-card-avatar" style="width: 80px; height: 80px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--primary), var(--primary-light)); display:flex; align-items:center; justify-content:center; color:#ffffff; font-size:28px; font-weight:800; flex-shrink: 0;">
+            ${initials(p.Nama)}
+          </div>
+          <div class="med-card-details">
+            <h3 style="font-size:20px; color:var(--text-main); font-weight:800;">${p.Nama}</h3>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:2px;">ID: <strong style="color:var(--primary);">${p.ID_Pasien}</strong> &middot; NIK: <strong>${p.NIK}</strong></p>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:2px;">WhatsApp: <strong>${p.No_WA}</strong></p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; font-size: 13px; border-top: 1px solid var(--border-color); padding-top: 16px;">
+          <div><strong style="color:var(--text-muted);">Jenis Kelamin:</strong> <span>${p.JK}</span></div>
+          <div><strong style="color:var(--text-muted);">Golongan Darah:</strong> <span style="font-weight:700; color:var(--primary);">${p.Gol_Darah || "-"}</span></div>
+          <div><strong style="color:var(--text-muted);">TTL:</strong> <span>${p.TTL || "-"}</span></div>
+          <div><strong style="color:var(--text-muted);">Pekerjaan:</strong> <span>${p.Pekerjaan || "-"}</span></div>
+          <div style="grid-column: span 2;"><strong style="color:var(--text-muted);">Alamat:</strong> <span>${p.Alamat || "-"}</span></div>
+          <div style="grid-column: span 2;"><strong style="color:var(--text-muted);">Kontak Darurat:</strong> <span>${p.Kontak_Darurat || "-"}</span></div>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <h4 style="font-size:14px; font-weight:800; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+            <iconify-icon icon="lucide:calendar" style="color:var(--primary);"></iconify-icon> Riwayat Sesi Terapi
+          </h4>
+          <div class="table-container" style="max-height: 150px; overflow-y:auto; border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+            <table style="font-size:12px;">
+              <thead style="background:var(--bg-main);">
+                <tr>
+                  <th style="padding:8px 12px;">ID Jadwal</th>
+                  <th style="padding:8px 12px;">Tanggal</th>
+                  <th style="padding:8px 12px;">Jam</th>
+                  <th style="padding:8px 12px;">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${schedRows}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="font-size:14px; font-weight:800; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+            <iconify-icon icon="lucide:activity" style="color:var(--primary);"></iconify-icon> Riwayat Rekam Medis & Diagnosis
+          </h4>
+          <div style="max-height: 250px; overflow-y:auto; padding-right:4px;">
+            ${recordRows}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("patientDetailModal").classList.add("open");
+    }
+
+    /* ── DELETE DATABASE RECORDS ── */
+    async function deletePasien(idPasien) {
+      if (confirm(`Apakah Anda yakin ingin menghapus data pasien ${idPasien}?\nSemua jadwal dan rekam medis pasien ini juga akan terhapus secara lokal.`)) {
+        dbPasien = dbPasien.filter(x => x.ID_Pasien !== idPasien);
+        dbJadwal = dbJadwal.filter(x => x.ID_Pasien !== idPasien);
+        dbRekamMedis = dbRekamMedis.filter(x => x.ID_Pasien !== idPasien);
+        
+        saveDatabaseLocally();
+        await deleteFromSheets("Pasien", { ID_Pasien: idPasien });
+        
+        showToast("🗑️ Pasien berhasil dihapus!");
+        updateAllViews();
+      }
+    }
+
+    async function deleteJadwal(idJadwal) {
+      if (confirm(`Apakah Anda yakin ingin menghapus jadwal ${idJadwal}?`)) {
+        dbJadwal = dbJadwal.filter(x => x.ID_Jadwal !== idJadwal);
+        
+        saveDatabaseLocally();
+        await deleteFromSheets("Jadwal", { ID_Jadwal: idJadwal });
+        
+        showToast("🗑️ Jadwal berhasil dihapus!");
+        updateAllViews();
+      }
+    }
+
+    async function deleteRekamMedis(idRekam) {
+      if (confirm(`Apakah Anda yakin ingin menghapus rekam medis ${idRekam}?`)) {
+        dbRekamMedis = dbRekamMedis.filter(x => x.ID_Rekam !== idRekam);
+        
+        saveDatabaseLocally();
+        await deleteFromSheets("RekamMedis", { ID_Rekam: idRekam });
+        
+        showToast("🗑️ Rekam medis berhasil dihapus!");
+        updateAllViews();
+      }
+    }
+
+    async function deleteUser(username) {
+      if (confirm(`Apakah Anda yakin ingin menghapus user ${username}?`)) {
+        dbUsers = dbUsers.filter(x => x.Username !== username);
+        
+        saveDatabaseLocally();
+        await deleteFromSheets("Users", { Username: username });
+        
+        showToast("🗑️ User berhasil dihapus!");
+        updateAllViews();
+      }
+    }
+
+    /* ── TERAPIS VIEWS RENDERING ── */
+    function renderTerapisDashboard() {
+      const tbody = document.getElementById("terapisJadwalTableBody");
+      if (!tbody) return;
+
+      const filtered = dbJadwal.filter(j => {
+        if (!j) return false;
+        const p = dbPasien.find(x => x && x.ID_Pasien === j.ID_Pasien) || { Nama: "" };
+        const idJadwal = j.ID_Jadwal || "";
+        const idPasien = j.ID_Pasien || "";
+        const nama = p.Nama || "";
+        return idJadwal.toLowerCase().includes(searchTerapisJadwalQuery) ||
+               idPasien.toLowerCase().includes(searchTerapisJadwalQuery) ||
+               nama.toLowerCase().includes(searchTerapisJadwalQuery);
+      });
+
+      tbody.innerHTML = filtered.length === 0 ? 
+        `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Tidak ada tugas terapi yang cocok</td></tr>` : 
+        filtered.map(j => {
+          const p = dbPasien.find(x => x.ID_Pasien === j.ID_Pasien) || { Nama: "Tidak Terdaftar" };
+          return `
+            <tr>
+              <td><strong>${j.ID_Jadwal}</strong></td>
+              <td><strong>${j.ID_Pasien}</strong></td>
+              <td style="font-weight:700;">${p.Nama}</td>
+              <td>${j.Tanggal_Terapi}</td>
+              <td><strong>${j.Jam}</strong></td>
+              <td><span class="status-chip ${j.Status}">${j.Status.toUpperCase()}</span></td>
+              <td>
+                <button class="btn btn-primary" style="padding:6px 12px; font-size:11px;" onclick="openTerapisInputRM('${j.ID_Pasien}', '${j.Tanggal_Terapi}')">
+                  <iconify-icon icon="lucide:pencil"></iconify-icon> Tulis RM
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+    }
+
+    function renderTerapisRekam() {
+      const tbody = document.getElementById("terapisRekamTableBody");
+      if (!tbody) return;
+
+      const filtered = dbRekamMedis.filter(rm => {
+        if (!rm) return false;
+        const p = dbPasien.find(x => x && x.ID_Pasien === rm.ID_Pasien) || { Nama: "" };
+        const idRekam = rm.ID_Rekam || "";
+        const nama = p.Nama || "";
+        const diagnosa = rm.Diagnosa || "";
+        return idRekam.toLowerCase().includes(searchTerapisRekamQuery) ||
+               nama.toLowerCase().includes(searchTerapisRekamQuery) ||
+               diagnosa.toLowerCase().includes(searchTerapisRekamQuery);
+      });
+
+      tbody.innerHTML = filtered.length === 0 ? 
+        `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Belum ada rekam medis yang cocok</td></tr>` : 
+        filtered.map(rm => {
+          const p = dbPasien.find(x => x.ID_Pasien === rm.ID_Pasien) || { Nama: "Tidak Terdaftar" };
+          return `
+            <tr>
+              <td><strong>${rm.ID_Rekam}</strong></td>
+              <td style="font-weight:700;">${p.Nama}</td>
+              <td>${rm.Tanggal}</td>
+              <td>${rm.Keluhan}</td>
+              <td><span style="font-weight:700; color:var(--error);">${rm.Diagnosa}</span></td>
+              <td>${rm.Tindakan}</td>
+              <td><span style="font-size:12px; color:var(--text-muted);">${rm.Catatan_Fisio}</span></td>
+            </tr>
+          `;
+        }).join('');
+    }
+
+    function openTerapisInputRM(idPasien, tanggal) {
+      openAddRekamMedisModal();
+      document.getElementById("rmPasienId").value = idPasien;
+      document.getElementById("rmTanggal").value = tanggal;
+    }
+
+    /* ── PASIEN PORTAL VIEW RENDERING ── */
+    function loadPatientPortalData(idPasien) {
+      if (!idPasien) return;
+      const p = dbPasien.find(x => {
+        const rawId = x && (x.ID_Pasien || x['ID Pasien'] || x.id_pasien || '');
+        return rawId.toString().trim().toUpperCase() === idPasien.toUpperCase();
+      });
+      if (!p) return;
+
+      // Identity Profile card
+      document.getElementById("pPortalId").innerText = p.ID_Pasien || '-';
+      document.getElementById("pPortalNama").innerText = p.Nama || '-';
+      document.getElementById("pPortalNik").innerText = p.NIK || '-';
+      document.getElementById("pPortalJk").innerText = p.JK || '-';
+      document.getElementById("pPortalGol").innerText = p.Gol_Darah || "-";
+      document.getElementById("pPortalTtl").innerText = p.TTL || "-";
+      document.getElementById("pPortalAlamat").innerText = p.Alamat || "-";
+      document.getElementById("pPortalWa").innerText = p.No_WA || '-';
+      document.getElementById("pPortalPekerjaan").innerText = p.Pekerjaan || "-";
+      document.getElementById("pPortalKontak").innerText = p.Kontak_Darurat || "-";
+
+      // Schedules
+      const schedBody = document.getElementById("pPortalJadwalTableBody");
+      const mySchedules = dbJadwal.filter(x => {
+        const rawId = x && (x.ID_Pasien || x['ID Pasien'] || x.id_pasien || '');
+        return rawId.toString().trim().toUpperCase() === idPasien.toUpperCase();
+      });
+      if (schedBody) {
+        schedBody.innerHTML = mySchedules.length === 0 ? 
+          `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Tidak ada jadwal sesi Anda.</td></tr>` : 
+          mySchedules.map(j => `
+            <tr>
+              <td><strong>${j.ID_Jadwal}</strong></td>
+              <td>${j.Tanggal_Terapi}</td>
+              <td><strong>${j.Jam} WIB</strong></td>
+              <td><span class="status-chip ${j.Status}">${j.Status.toUpperCase()}</span></td>
             </tr>
           `).join('');
       }
 
-      // 2. Pasien List Page
-      const pasienList = document.getElementById("pasienList");
-      if(pasienList) {
-        pasienList.innerHTML = allPatients.map(p => `
-          <tr>
-            <td><strong>${p.id}</strong></td>
-            <td style="font-weight:700;">${p.name}</td>
-            <td>${p.terapi}</td>
-            <td>${p.terapis}</td>
-            <td>${p.tanggal}</td>
-            <td><span class="status-chip ${p.status}">${statusLabels[p.status]}</span></td>
-          </tr>
-        `).join('');
-      }
-
-      // 3. Timeline Sesi Hari Ini (Dashboard)
-      const scheduleList = document.getElementById("scheduleList");
-      if(scheduleList) {
-        const todaySchedules = [...allPatients].sort((a,b) => a.jam.localeCompare(b.jam)).slice(0, 5);
-        scheduleList.innerHTML = todaySchedules.map(p => `
-          <div class="timeline-item">
-            <div class="timeline-time-badge">${p.jam}</div>
-            <div class="timeline-content">
-              <div class="timeline-patient-name">${p.name}</div>
-              <div class="timeline-therapy-type">${p.terapi}</div>
-              <div class="timeline-therapist-badge">${p.terapis}</div>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      // 4. Jadwal Page Detail
-      const jadwalSesiDetailList = document.getElementById("jadwalSesiDetailList");
-      if(jadwalSesiDetailList) {
-        const sortedSchedules = [...allPatients].sort((a,b) => a.jam.localeCompare(b.jam));
-        jadwalSesiDetailList.innerHTML = sortedSchedules.map((p, idx) => `
-          <div style="background:var(--bg-card); padding:20px; border-radius:var(--radius-md); border:1px solid var(--border-color); border-left:6px solid ${colors[idx % colors.length]}; display:flex; justify-content:space-between; align-items:center; box-shadow:var(--shadow-sm);">
-            <div>
-              <span style="font-size:14px; font-weight:800; color:var(--primary); margin-right:12px;">🕒 Sesi ${p.jam}</span>
-              <strong style="font-size:16px;">${p.name}</strong> — <span style="color:var(--text-muted); font-size:14px;">${p.terapi}</span>
-            </div>
-            <div style="text-align:right;">
-              <span style="font-size:13px; font-weight:700; color:var(--text-main); display:block;">Ruang Terapi ${(idx % 3) + 1}</span>
-              <span style="font-size:12px; color:var(--text-muted);">${p.terapis}</span>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      // 5. Rekam Medis Page
-      const rekamMedisList = document.getElementById("rekamMedisList");
-      if(rekamMedisList) {
-        const diagnosas = [
-          "Nyeri kronis sendi lutut kanan (Osteoartritis)",
-          "Pemulihan pasca Stroke Iskemik (Hemiparese Kiri)",
-          "Keterlambatan motorik kasar (Cerebral Palsy)",
-          "Cedera robekan ligamen ACL Lutut Pasca Olahraga",
-          "Kekakuan gerak punggung bawah (Hernia Nukleus Pulposus)",
-          "Pemulihan kapasitas pernapasan pasca Pneumonia"
-        ];
-        const catatans = [
-          "Terapi modalitas infra-red, latihan penguatan otot kuadrisep, hindari melompat.",
-          "Latihan mobilisasi sendi pasif-aktif, latihan stimulasi saraf, koordinasi berjalan.",
-          "Latihan motorik merangkak, keseimbangan duduk, fisioterapi tumbuh kembang anak.",
-          "Terapi stimulasi listrik (TENS), pembatasan beban tekuk, penguatan tendon paha.",
-          "Traksi lumbal terapi, edukasi postur duduk ergonomis, core muscle strengthening.",
-          "Latihan pernapasan dalam (Deep breathing exercise), postural drainage paru."
-        ];
-
-        rekamMedisList.innerHTML = allPatients.map((p, idx) => {
-          const diag = diagnosas[idx % diagnosas.length];
-          const cat = catatans[idx % catatans.length];
-          return `
+      // Medical Records
+      const rekamBody = document.getElementById("pPortalRekamTableBody");
+      const myRecords = dbRekamMedis.filter(x => {
+        const rawId = x && (x.ID_Pasien || x['ID Pasien'] || x.id_pasien || '');
+        return rawId.toString().trim().toUpperCase() === idPasien.toUpperCase();
+      });
+      if (rekamBody) {
+        rekamBody.innerHTML = myRecords.length === 0 ? 
+          `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Belum ada rekam medis diinput terapis.</td></tr>` : 
+          myRecords.map(rm => `
             <tr>
-              <td><strong>${p.id}</strong></td>
-              <td style="font-weight:700;">${p.name}</td>
-              <td><span style="color:var(--error); font-weight:700;">${diag}</span></td>
-              <td style="color:var(--text-muted); font-size:13px;">${cat}</td>
-              <td><strong>${p.terapis}</strong></td>
+              <td><strong>${rm.ID_Rekam}</strong></td>
+              <td>${rm.Tanggal}</td>
+              <td>${rm.Keluhan}</td>
+              <td><span style="font-weight:700; color:var(--error);">${rm.Diagnosa}</span></td>
+              <td>${rm.Tindakan}</td>
+              <td><strong>${rm.ID_Fisioterapis || '-'}</strong></td>
+              <td><span style="font-size:12px; color:var(--text-muted);">${rm.Catatan_Fisio || '-'}</span></td>
             </tr>
-          `;
-        }).join('');
-      }
-
-      // 6. Terapis Cards
-      const terapisContainer = document.getElementById("terapisListContainer");
-      if(terapisContainer) {
-        terapisContainer.innerHTML = therapists.map(t => {
-          const loadPatients = allPatients.filter(p => p.terapis === t.name).length;
-          const pct = Math.min((loadPatients / 6) * 100, 100);
-          return `
-            <div class="therapist-card">
-              <div class="therapist-top">
-                <div class="therapist-title">
-                  <h3>${t.name}</h3>
-                  <span>${t.specialty}</span>
-                </div>
-                <div class="therapist-illustration">${t.icon}</div>
-              </div>
-              <p class="therapist-bio">${t.bio}</p>
-              <div class="therapist-workload">
-                <div class="workload-bar-label">
-                  <span>Beban Antrean Hari Ini</span>
-                  <span>${loadPatients} Pasien</span>
-                </div>
-                <div class="workload-bar-track">
-                  <div class="workload-bar-fill" style="width: ${pct}%"></div>
-                </div>
-              </div>
-              <div class="therapist-badges">
-                <span class="status-chip proses" style="font-size:10px;">Shift: ${t.shift}</span>
-                <span class="status-chip selesai" style="font-size:10px;">Total: ${t.sessions}</span>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      // 7. Jenis Terapi Katalog
-      const jenisTerapiContainer = document.getElementById("jenisTerapiContainer");
-      if(jenisTerapiContainer) {
-        jenisTerapiContainer.innerHTML = therapyLayanans.map(ty => `
-          <div class="therapist-card">
-            <div class="therapist-top">
-              <div class="therapist-title">
-                <h3>${ty.name}</h3>
-                <span style="color:var(--accent);">${ty.code}</span>
-              </div>
-              <div class="therapist-illustration" style="background:var(--accent-pale); font-size:20px;">⚡</div>
-            </div>
-            <p class="therapist-bio">${ty.description}</p>
-            <div class="therapist-badges" style="margin-top:auto;">
-              <span class="status-chip proses" style="font-size:10px;">⏱️ ${ty.duration}</span>
-              <span class="status-chip selesai" style="font-size:10px; font-weight:bold; background:var(--success-pale); color:var(--success);">💰 ${ty.price}</span>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      // 8. Pembayaran/Billing List
-      const pembayaranList = document.getElementById("pembayaranList");
-      if(pembayaranList) {
-        const payMethods = ["Transfer BCA", "QRIS Mandiri", "Tunai (Kasir)", "Asuransi BPJS"];
-        pembayaranList.innerHTML = allPatients.map((p, idx) => {
-          const invNum = `INV-20250${100 + idx}`;
-          const method = payMethods[idx % payMethods.length];
-          const totalCost = p.status === 'selesai' ? "Rp 250.000 (Lunas)" : "Rp 250.000 (Pending)";
-          const statusClass = p.status === 'selesai' ? "selesai" : "menunggu";
-          return `
-            <tr>
-              <td><strong>${invNum}</strong></td>
-              <td style="font-weight:700;">${p.name}</td>
-              <td>${p.terapi}</td>
-              <td><span style="font-size:12px; font-weight:700; color:var(--text-muted);">${method}</span></td>
-              <td><strong>${totalCost}</strong></td>
-              <td><span class="status-chip ${statusClass}">${p.status === 'selesai' ? 'Lunas' : 'Tertunda'}</span></td>
-            </tr>
-          `;
-        }).join('');
-      }
-
-      // 9. Laporan & Grafik Persentase
-      const reportTotalCount = document.getElementById("reportTotalCount");
-      const reportDoneCount = document.getElementById("reportDoneCount");
-      const reportQueueCount = document.getElementById("reportQueueCount");
-      if(reportTotalCount) reportTotalCount.innerText = `${allPatients.length} Pasien`;
-      if(reportDoneCount) reportDoneCount.innerText = `${allPatients.filter(p => p.status === 'selesai').length} Sesi`;
-      if(reportQueueCount) reportQueueCount.innerText = `${allPatients.filter(p => p.status === 'menunggu').length} Sesi`;
-
-      const terapiChart = document.getElementById("terapiDistributionChart");
-      if(terapiChart) {
-        const therapyCounts = {};
-        therapyLayanans.forEach(t => therapyCounts[t.name] = 0);
-        allPatients.forEach(p => {
-          if (therapyCounts[p.terapi] !== undefined) therapyCounts[p.terapi]++;
-        });
-
-        const maxVal = Math.max(...Object.values(therapyCounts)) || 1;
-        terapiChart.innerHTML = therapyLayanans.map(t => {
-          const count = therapyCounts[t.name];
-          const pct = (count / maxVal) * 100;
-          return `
-            <div class="chart-bar-row">
-              <div class="chart-row-label">${t.name}</div>
-              <div class="chart-row-track">
-                <div class="chart-row-fill" style="width: ${pct}%"></div>
-              </div>
-              <div class="chart-row-val">${count} Pasien</div>
-            </div>
-          `;
-        }).join('');
+          `).join('');
       }
     }
 
-    /* ── AUDIT TRAILS (DEMO DATA) ── */
-    function insertActivities() {
-      const list = document.getElementById("activityList");
-      if(!list) return;
 
-      const logs = [
-        { icon: 'plus', text: 'Pendaftaran Pasien baru <strong>Doni Prasetyo</strong> berhasil.', time: '10 Menit Lalu' },
-        { icon: 'check', text: 'Ftr. Al Subur menyelesaikan sesi <strong>Siti Rahayu</strong>.', time: '30 Menit Lalu' },
-        { icon: 'card', text: 'Invoice <strong>INV-20250102</strong> lunas dibayarkan via QRIS.', time: '1 Jam Lalu' },
-        { icon: 'plus', text: 'Pendaftaran Pasien baru <strong>Hendra Kusuma</strong> berhasil.', time: '2 Jam Lalu' }
-      ];
 
-      list.innerHTML = logs.map(l => `
-        <div class="activity-item">
-          <div class="activity-circle">
-            <iconify-icon icon="lucide:info"></iconify-icon>
-          </div>
-          <div class="activity-body">
-            <div class="activity-text">${l.text}</div>
-            <div class="activity-time">${l.time}</div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    /* ── SYSTEM POPUPS / MODAL CONTROLLERS ── */
+    /* ── POPUPS & MODALS HANDLERS ── */
     function openAddPatientModal() {
       document.getElementById("addPatientModal").classList.add("open");
     }
-
     function closeAddPatientModal() {
       document.getElementById("addPatientModal").classList.remove("open");
       resetPatientForm();
     }
 
-    function openPatientDetailModal(id) {
-      const p = allPatients.find(x => x.id === id);
-      if(!p) return;
+    function openAddJadwalModal() {
+      const select = document.getElementById("jPasienId");
+      if (select) {
+        select.innerHTML = dbPasien.map(p => `<option value="${p.ID_Pasien}">${p.Nama} (${p.ID_Pasien})</option>`).join('');
+      }
+      document.getElementById("addJadwalModal").classList.add("open");
+    }
+    function closeAddJadwalModal() {
+      document.getElementById("addJadwalModal").classList.remove("open");
+      resetJadwalForm();
+    }
 
-      // Pain points based on therapy type
-      let painPointsMarkup = '';
-      if(p.terapi.includes("Muskuloskeletal") || p.terapi.includes("Geriatri")) {
-        painPointsMarkup = `<circle class="pain-point" cx="80" cy="120" r="5" /><circle class="pain-point" cx="80" cy="140" r="5" />`; // Lower back / knee
-      } else if (p.terapi.includes("Olahraga")) {
-        painPointsMarkup = `<circle class="pain-point" cx="100" cy="140" r="5" /><circle class="pain-point" cx="60" cy="140" r="5" />`; // Hamstring/Knee
-      } else {
-        painPointsMarkup = `<circle class="pain-point" cx="80" cy="50" r="5" />`; // Neck/Shoulder/Head
+    function openAddUserModal() {
+      const select = document.getElementById("uIdPasienLinked");
+      if (select) {
+        select.innerHTML = `<option value="">-- Pilih Pasien --</option>` + dbPasien.map(p => `<option value="${p.ID_Pasien}">${p.Nama} (${p.ID_Pasien})</option>`).join('');
+      }
+      document.getElementById("addUserModal").classList.add("open");
+    }
+    function closeAddUserModal() {
+      document.getElementById("addUserModal").classList.remove("open");
+      document.getElementById("uUsername").value = "";
+      document.getElementById("uPassword").value = "";
+      document.getElementById("linkedPasienGroup").style.display = "none";
+    }
+
+    function toggleUserLinkedPasien(role) {
+      const grp = document.getElementById("linkedPasienGroup");
+      if(grp) grp.style.display = (role === "Pasien") ? "block" : "none";
+    }
+
+    function openAddRekamMedisModal() {
+      const select = document.getElementById("rmPasienId");
+      if (select) {
+        select.innerHTML = dbPasien.map(p => `<option value="${p.ID_Pasien}">${p.Nama} (${p.ID_Pasien})</option>`).join('');
+      }
+      
+      // Auto-fill therapist name if role is Terapis
+      const fisioInput = document.getElementById("rmIdFisio");
+      if (fisioInput) {
+        const role = sessionStorage.getItem("role");
+        const username = sessionStorage.getItem("username");
+        if (role === "Terapis" && username) {
+          const capitalized = username.charAt(0).toUpperCase() + username.slice(1);
+          const fullName = "Ftr. " + capitalized;
+          
+          // Check if option already exists
+          let optionExists = false;
+          for (let i = 0; i < fisioInput.options.length; i++) {
+            if (fisioInput.options[i].value === fullName) {
+              optionExists = true;
+              break;
+            }
+          }
+          
+          // Add if option doesn't exist
+          if (!optionExists) {
+            const opt = document.createElement("option");
+            opt.value = fullName;
+            opt.text = fullName;
+            fisioInput.add(opt);
+          }
+          
+          fisioInput.value = fullName;
+        } else if (role === "Admin") {
+          fisioInput.value = "";
+        }
       }
 
-      const modalContent = document.getElementById("patientDetailContent");
-      modalContent.innerHTML = `
-        <div class="med-card-body">
-          <div class="med-card-avatar">${initials(p.name)}</div>
-          <div class="med-card-details">
-            <h3>${p.name}</h3>
-            <p><strong>ID Pasien:</strong> ${p.id}</p>
-            <p><strong>Diagnosis Utama:</strong> <span style="color:var(--error); font-weight:700;">${p.keluhan || 'Nyeri fungsional motorik'}</span></p>
-            <p><strong>Terapi Diresepkan:</strong> ${p.terapi} oleh <strong>${p.terapis}</strong></p>
-          </div>
-        </div>
-
-        <div class="med-info-grid">
-          <div>
-            <span class="med-info-label">Tanggal Kunjungan</span>
-            <div class="med-info-value">${p.tanggal}</div>
-          </div>
-          <div>
-            <span class="med-info-label">Sesi Jam</span>
-            <div class="med-info-value">${p.jam} WIB</div>
-          </div>
-          <div>
-            <span class="med-info-label">Status Terapi</span>
-            <div class="med-info-value"><span class="status-chip ${p.status}">${statusLabels[p.status]}</span></div>
-          </div>
-          <div>
-            <span class="med-info-label">Penanggung Jawab</span>
-            <div class="med-info-value">${p.terapis}</div>
-          </div>
-        </div>
-
-        <div class="body-map-illustration">
-          <span class="body-map-title">Peta Titik Nyeri Fisioterapi</span>
-          <svg class="body-map-svg" viewBox="0 0 160 200">
-            <!-- Simple Human Body SVG Outline -->
-            <circle cx="80" cy="35" r="15" /> <!-- Head -->
-            <path d="M80 50 L80 130" /> <!-- Spine -->
-            <path d="M50 70 L110 70" /> <!-- Shoulders -->
-            <path d="M50 70 L40 110" /> <!-- Left Arm -->
-            <path d="M110 70 L120 110" /> <!-- Right Arm -->
-            <path d="M80 130 L60 180" /> <!-- Left Leg -->
-            <path d="M80 130 L100 180" /> <!-- Right Leg -->
-            <!-- Highlight pain locations -->
-            ${painPointsMarkup}
-          </svg>
-        </div>
-
-        <div class="modal-footer" style="margin-top:20px; padding-top:16px;">
-          <button class="btn btn-secondary" onclick="closePatientDetailModal()">Tutup Kartu</button>
-        </div>
-      `;
-
-      document.getElementById("patientDetailModal").classList.add("open");
+      document.getElementById("addRekamMedisModal").classList.add("open");
+    }
+    function closeAddRekamMedisModal() {
+      document.getElementById("addRekamMedisModal").classList.remove("open");
+      resetRekamMedisForm();
     }
 
     function closePatientDetailModal() {
@@ -2919,110 +4103,158 @@
     function closeModalOutside(e, modalId) {
       if (e.target === document.getElementById(modalId)) {
         document.getElementById(modalId).classList.remove("open");
-        if(modalId === 'addPatientModal') resetPatientForm();
       }
     }
 
-    /* ── FORM SUBMIT & INTEGRATION ── */
-    async function submitRegistration() {
-      const name = document.getElementById("fNama").value.trim();
-      const phone = document.getElementById("fPhone").value.trim();
-      const terapi = document.getElementById("fTerapi").value;
-      const terapis = document.getElementById("fTerapis").value;
-      const tanggal = document.getElementById("fTanggal").value;
-      const jam = document.getElementById("fJam").value;
-      const keluhan = document.getElementById("fKeluhan").value.trim();
+    /* ── SUBMISSIONS LOGIC ── */
+    async function submitPasienBaru() {
+      const id = document.getElementById("fIdPasien").value.trim().toUpperCase();
+      const nama = document.getElementById("fNama").value.trim();
+      const nik = document.getElementById("fNik").value.trim();
+      const jk = document.getElementById("fJk").value;
+      const gol = document.getElementById("fGolDarah").value.trim().toUpperCase();
+      const ttl = document.getElementById("fTtl").value.trim();
+      const alamat = document.getElementById("fAlamat").value.trim();
+      const wa = document.getElementById("fNoWa").value.trim();
+      const pek = document.getElementById("fPekerjaan").value.trim();
+      const kon = document.getElementById("fKontakDarurat").value.trim();
 
-      if (!name || !phone || !terapi || !terapis || !tanggal || !jam) {
-        showToast("⚠️ Mohon lengkapi semua kolom bertanda bintang (*)");
+      if (!id || !nama || !nik || !jk || !wa) {
+        showToast("⚠️ Mohon lengkapi semua kolom wajib (*)");
         return;
       }
 
-      const submitBtn = document.getElementById("btnSimpan");
-      submitBtn.disabled = true;
-      submitBtn.innerText = "Mengirim Data...";
-
-      const newId = `PT-${2500 + allPatients.length + 1}`;
-      const newPatient = { id: newId, name, terapi, terapis, tanggal, jam, status: 'menunggu', keluhan: keluhan || "Nyeri fungsional motorik" };
-
-      const isUrlValid = APPS_SCRIPT_URL && 
-                         APPS_SCRIPT_URL.startsWith("https://") && 
-                         APPS_SCRIPT_URL.indexOf("exec") !== -1;
-
-      if (isUrlValid) {
-        try {
-          await fetch(APPS_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(newPatient)
-          });
-          
-          allPatients.unshift(newPatient);
-          showToast("✅ Sukses terdaftar & tersimpan di Google Sheet!");
-        } catch (e) {
-          console.error(e);
-          allPatients.unshift(newPatient);
-          showToast("⚠️ Hubungan terputus. Disimpan secara lokal!");
-        }
-      } else {
-        allPatients.unshift(newPatient);
-        showToast("✅ Berhasil terdaftar secara lokal!");
+      if (dbPasien.some(x => {
+        const rawId = x && (x.ID_Pasien || x['ID Pasien'] || x.id_pasien || '');
+        return rawId.toString().trim().toUpperCase() === id;
+      })) {
+        showToast("⚠️ ID Pasien sudah terpakai!");
+        return;
       }
 
-      updateAllViews();
-      closeAddPatientModal();
+      const p = { ID_Pasien: id, Nama: nama, NIK: nik, JK: jk, Gol_Darah: gol, TTL: ttl, Alamat: alamat, No_WA: wa, Pekerjaan: pek, Kontak_Darurat: kon };
+      dbPasien.push(p);
+      saveDatabaseLocally();
+      await postToSheets("Pasien", p);
 
-      submitBtn.disabled = false;
-      submitBtn.innerText = "Daftarkan Pasien";
+      showToast("✅ Pasien Baru Berhasil Didaftarkan!");
+      closeAddPatientModal();
+      updateAllViews();
+    }
+
+    async function submitJadwalBaru() {
+      const idPasien = document.getElementById("jPasienId").value;
+      const tgl = document.getElementById("jTanggal").value;
+      const jam = document.getElementById("jJam").value;
+      const status = document.getElementById("jStatus").value;
+
+      if (!idPasien || !tgl || !jam) {
+        showToast("⚠️ Mohon lengkapi data jadwal!");
+        return;
+      }
+
+      const newId = `JW-${2000 + dbJadwal.length + 1}`;
+      const j = { ID_Jadwal: newId, ID_Pasien: idPasien, Tanggal_Terapi: tgl, Jam: jam, Status: status };
+      dbJadwal.push(j);
+      saveDatabaseLocally();
+      await postToSheets("Jadwal", j);
+
+      showToast("✅ Jadwal Baru Berhasil Dibuat!");
+      closeAddJadwalModal();
+      updateAllViews();
+    }
+
+    async function submitUserBaru() {
+      const user = document.getElementById("uUsername").value.trim();
+      const pass = document.getElementById("uPassword").value;
+      const role = document.getElementById("uRole").value;
+      const linked = document.getElementById("uIdPasienLinked").value;
+
+      if (!user || !pass || !role) {
+        showToast("⚠️ Mohon lengkapi data user!");
+        return;
+      }
+
+      if (dbUsers.some(x => x.Username.toLowerCase() === user.toLowerCase())) {
+        showToast("⚠️ Username sudah terdaftar!");
+        return;
+      }
+
+      const u = { Username: user, Password: pass, Role: role, ID_Pasien_Linked: role === "Pasien" ? linked : "" };
+      dbUsers.push(u);
+      saveDatabaseLocally();
+      await postToSheets("Users", u);
+
+      showToast("✅ Pengguna Baru Berhasil Ditambahkan!");
+      closeAddUserModal();
+      updateAllViews();
+    }
+
+    async function submitRekamMedisBaru() {
+      const idPasien = document.getElementById("rmPasienId").value;
+      const tgl = document.getElementById("rmTanggal").value;
+      const idFisio = document.getElementById("rmIdFisio").value.trim();
+      const kel = document.getElementById("rmKeluhan").value.trim();
+      const diag = document.getElementById("rmDiagnosa").value.trim();
+      const tind = document.getElementById("rmTindakan").value.trim();
+      const cat = document.getElementById("rmCatatan").value.trim();
+
+      if (!idPasien || !tgl || !idFisio || !kel || !diag || !tind) {
+        showToast("⚠️ Mohon lengkapi seluruh kolom wajib rekam medis!");
+        return;
+      }
+
+      const newId = `RM-${1000 + dbRekamMedis.length + 1}`;
+      const rm = { ID_Rekam: newId, ID_Pasien: idPasien, Tanggal: tgl, Keluhan: kel, Diagnosa: diag, Tindakan: tind, Catatan_Fisio: cat, ID_Fisioterapis: idFisio };
+      dbRekamMedis.push(rm);
+      saveDatabaseLocally();
+      await postToSheets("RekamMedis", rm);
+
+      showToast("✅ Catatan Rekam Medis Berhasil Disimpan!");
+      closeAddRekamMedisModal();
+      updateAllViews();
     }
 
     function resetPatientForm() {
-      ['fNama', 'fKtp', 'fTglLahir', 'fGender', 'fPhone', 'fEmail', 'fTerapi', 'fTerapis', 'fTanggal', 'fJam', 'fKeluhan'].forEach(id => {
-        const el = document.getElementById(id);
-        if(el) el.value = '';
-      });
+      document.getElementById("fIdPasien").value = "";
+      document.getElementById("fNama").value = "";
+      document.getElementById("fNik").value = "";
+      document.getElementById("fJk").value = "";
+      document.getElementById("fGolDarah").value = "";
+      document.getElementById("fTtl").value = "";
+      document.getElementById("fAlamat").value = "";
+      document.getElementById("fNoWa").value = "";
+      document.getElementById("fPekerjaan").value = "";
+      document.getElementById("fKontakDarurat").value = "";
     }
 
-    function saveSettings() {
-      const urlInput = document.getElementById("cfgAppsScriptUrl");
-      if(urlInput) {
-        const cleanUrl = urlInput.value.trim();
-        localStorage.setItem("APPS_SCRIPT_URL", cleanUrl);
-        APPS_SCRIPT_URL = cleanUrl;
-        showToast("💾 Konfigurasi Database Berhasil Disimpan!");
-        fetchPatientsFromSheets();
-      }
+    function resetJadwalForm() {
+      document.getElementById("jTanggal").value = "";
+      document.getElementById("jJam").selectedIndex = 0;
+      document.getElementById("jStatus").value = "menunggu";
     }
 
-    /* ── CSV EXPORTER ── */
-    function exportDataToCsv() {
-      let csvContent = "data:text/csv;charset=utf-8,ID Pasien,Nama Pasien,Jenis Terapi,Terapis,Tanggal,Jam,Status,Keluhan\n";
-      allPatients.forEach(p => {
-        csvContent += `"${p.id}","${p.name}","${p.terapi}","${p.terapis}","${p.tanggal}","${p.jam}","${p.status}","${p.keluhan || ''}"\n`;
-      });
-      const encodedUri = encodeURI(csvContent);
-      const link = document.createElement("a");
-      link.setAttribute("href", encodedUri);
-      link.setAttribute("download", `Klinik_Berkah_Sehat_Pasien_Export_${new Date().toISOString().slice(0,10)}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast("📥 Berhasil mengekspor data ke file CSV!");
+    function resetRekamMedisForm() {
+      document.getElementById("rmTanggal").value = "";
+      document.getElementById("rmIdFisio").value = "";
+      document.getElementById("rmKeluhan").value = "";
+      document.getElementById("rmDiagnosa").value = "";
+      document.getElementById("rmTindakan").value = "";
+      document.getElementById("rmCatatan").value = "";
     }
 
-    /* ── SYSTEM TOAST CONTROLLER ── */
+
+
+    /* ── TOAST MESSENGER ── */
     function showToast(msg) {
       const toast = document.getElementById("toast");
       const toastMsg = document.getElementById("toastMsg");
       const toastIcon = document.getElementById("toastIcon");
 
-      if(!toast || !toastMsg) return;
+      if (!toast || !toastMsg) return;
 
       toastMsg.innerText = msg;
-      
-      // Select appropriate icon
-      if(msg.includes("⚠️")) {
+      if (msg.includes("⚠️")) {
         toastIcon.innerText = "⚠️";
       } else if (msg.includes("💾") || msg.includes("📥")) {
         toastIcon.innerText = "💾";
@@ -3031,9 +4263,7 @@
       }
 
       toast.classList.add("show");
-      setTimeout(() => {
-        toast.classList.remove("show");
-      }, 3500);
+      setTimeout(() => toast.classList.remove("show"), 3500);
     }
   </script>
 </body>
